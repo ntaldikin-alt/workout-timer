@@ -51,7 +51,8 @@ h2{margin:0;font-size:32px;line-height:1;text-transform:uppercase}
 .ctl{display:flex;align-items:center;gap:6px}
 .ctl button{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;font-weight:600}
 .val{min-width:96px;height:48px;border:0;background:none;font-size:40px;text-align:center;padding:0 4px;text-decoration:underline dotted var(--line);text-underline-offset:6px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
 .presets button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;font-size:14px;font-weight:600}
 .note{color:var(--mut);font-size:13.5px;margin:16px 2px 0}
 .sw{width:58px;height:34px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none}
@@ -168,6 +169,7 @@ const MODES={
     ['crest','Rust tussen cycli','Herstel tussen de cycli','t']]},
   settings:{name:'Instellingen',sub:'Geldt voor alle timers'}
 };
+const PRE=[['9:00 / 2:00 × 3',540,120,3],['Klassiek 20/10 × 8',20,10,8],['EMOM 1 min × 10',60,0,10],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]];
 const TABS=[['stopwatch','Stopwatch'],['amrap','AMRAP'],['tabata','Tabata'],['settings','Instellingen']];
 
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
@@ -195,25 +197,25 @@ function renderMain(){
       <p class="note">Tijdens de timer: spatie is pauze, Esc is stop, pijl rechts is volgende fase. Instellingen worden in deze browser bewaard.</p>`;
   }else{
     const v=S[S.mode];
+    if(S.mode==='tabata')h+=`<div class="presets" aria-label="Snelle keuzes">${PRE.map((p,i)=>`<button type="button" data-preset="${i}" aria-pressed="${v.work===p[1]&&v.rest===p[2]&&v.rounds===p[3]}">${p[0]}</button>`).join('')}</div>`;
     h+=`<ul class="rows">${m.rows.map(([k,b,i,t])=>`<li class="row"><div><b>${b}</b><i>${i}</i></div><div class="ctl">
       <button type="button" data-k="${k}" data-d="-1" aria-label="${b} minder">−</button>
       <button type="button" class="val bc num" data-edit="${k}" aria-label="${b} aanpassen">${t==='t'?fmt(v[k]):v[k]}</button>
       <button type="button" data-k="${k}" data-d="1" aria-label="${b} meer">+</button></div></li>`).join('')}</ul>`;
-    if(S.mode==='tabata')h+=`<div class="presets">${[['Klassiek 20/10 × 8',20,10,8],['EMOM 1 min × 10',60,0,10],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]].map((p,i)=>`<button type="button" data-preset="${i}">${p[0]}</button>`).join('')}</div>`;
     h+=`<p class="note">Tik op een tijd om hem exact in te typen. Je waarden worden onthouden.</p>`;
   }
   $('main').innerHTML=h;
   if(S.mode==='tabata')$('sum').textContent='Totaal '+fmt(totalTabata(S.tabata)).replace(/^:/,'0:');
   if(S.mode==='amrap')$('sum').textContent=m.sub+' · totaal '+clockFmt(S.amrap.prep+S.amrap.dur);
 }
-const PRE=[[20,10,8],[60,0,10],[40,20,6],[45,15,10]];
+
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.mode=b.dataset.tab;save();renderTabs();renderMain()});
 $('main').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.k){const v=S[S.mode],k=t.dataset.k,d=+t.dataset.d,isN=MODES[S.mode].rows.find(r=>r[0]===k)[3]==='n';
     v[k]=isN?Math.max(1,Math.min(99,v[k]+d)):stepT(v[k],d);save();renderMain();}
   else if(t.dataset.edit)openDlg(t.dataset.edit);
-  else if(t.dataset.preset){const p=PRE[+t.dataset.preset];Object.assign(S.tabata,{work:p[0],rest:p[1],rounds:p[2]});save();renderMain();}
+  else if(t.dataset.preset){const p=PRE[+t.dataset.preset];Object.assign(S.tabata,{work:p[1],rest:p[2],rounds:p[3]});save();renderMain();}
   else if(t.dataset.sw){const k=t.dataset.sw;S.settings[k]=!S.settings[k];save();renderMain();}
   else if(t.id==='test'){unlock();beep(880,.15);setTimeout(()=>beep(1320,.4),300);}
 });
@@ -253,7 +255,7 @@ function plan(){
   else for(let c=1;c<=v.cycles;c++){
     for(let r=1;r<=v.rounds;r++){
       P.push({k:'work',l:'Werk',d:v.work,r,c,half:true});
-      if(v.rest>0)P.push({k:'rest',l:'Rust',d:v.rest,r,c});
+      if(v.rest>0&&!(r===v.rounds&&c===v.cycles))P.push({k:'rest',l:'Rust',d:v.rest,r,c});
     }
     if(c<v.cycles&&v.crest>0)P.push({k:'rest',l:'Herstel',d:v.crest,r:v.rounds,c});
   }
