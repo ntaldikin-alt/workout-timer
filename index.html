@@ -177,7 +177,7 @@ const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floo
 const clockFmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+String(x).padStart(2,'0')};
 const stepT=(v,d)=>{const st=v+(d<0?-1:0)<60?5:v+(d<0?-1:0)<300?15:v+(d<0?-1:0)<1200?30:60;return Math.max(0,Math.min(5999,v+d*st))};
 
-function totalTabata(t){const r=t.rounds*(t.work+t.rest);return t.prep+t.cycles*r+Math.max(0,t.cycles-1)*t.crest}
+function totalTabata(t){const r=t.rounds*(t.work+t.rest);return t.prep+t.cycles*r-t.rest+Math.max(0,t.cycles-1)*t.crest}
 
 function renderTabs(){
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${l}</span></button>`).join('');
