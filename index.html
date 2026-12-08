@@ -83,7 +83,7 @@ input[type=range]{width:160px;accent-color:#232427}
 .meta div{display:flex;flex-direction:column}
 .meta b{font-size:clamp(28px,5vw,56px);line-height:1}
 .meta span{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9BA1AB;text-transform:uppercase}
-.big{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(34vw,62vh);line-height:.85;letter-spacing:-.01em;padding-right:.06em;user-select:none}
+.big{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(34vw,62vh,48vh + 10vw);line-height:.85;letter-spacing:-.01em;padding-right:.06em;user-select:none}
 .k-prep .big{color:var(--y)}
 .bar{height:14px;background:#ffffff22;margin:0 max(3vw,16px)}
 .bar i{display:block;height:100%;background:var(--y);width:0}
@@ -93,7 +93,8 @@ input[type=range]{width:160px;accent-color:#232427}
 .rbot .pp{background:var(--y);color:#111;min-width:180px}
 .fsb{width:52px;height:52px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rbot .fsb{min-width:60px;min-height:60px}.fsb[hidden]{display:none}
 .nxt{text-align:center;color:#B9BDC4;font-size:clamp(14px,2vw,20px);min-height:1.5em}
-@media(max-width:700px){.rlogo{display:none}.rtop{grid-template-columns:1fr auto}}
+@media(max-width:700px){.rtop{grid-template-columns:1fr auto;grid-template-areas:"logo logo" "ph meta";row-gap:14px}.rlogo{grid-area:logo;justify-self:center;height:34px}.rtop .ph{grid-area:ph}.rtop .meta{grid-area:meta}
+.rbot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;padding-inline:max(12px,env(safe-area-inset-left))}.rbot button{min-width:0;padding:0 6px;font-size:16px}.rbot .pp{min-width:0}.rbot .fsb{min-width:56px}}
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav button{font-size:12.5px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){#run,.sw::after{transition:none}}
