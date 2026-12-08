@@ -87,6 +87,7 @@ input[type=range]{width:160px;accent-color:#232427}
 .rbot{display:flex;justify-content:center;gap:12px;padding:18px 16px max(18px,env(safe-area-inset-bottom))}
 .rbot button{min-height:60px;min-width:120px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font-weight:700;font-size:18px;padding:0 20px}
 .rbot .pp{background:var(--y);color:#111;min-width:180px}
+.fsb{width:52px;height:52px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rbot .fsb{min-width:60px;min-height:60px}.fsb[hidden]{display:none}
 .nxt{text-align:center;color:#B9BDC4;font-size:clamp(14px,2vw,20px);min-height:1.5em}
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav button{font-size:12.5px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
@@ -100,8 +101,9 @@ input[type=range]{width:160px;accent-color:#232427}
       <span class="tag bc"><span>WORKOUT TIMER</span></span>
       <h1 class="bc" id="title">Stopwatch</h1>
     </div>
+    <div style="display:flex;gap:10px;align-items:center"><button class="fsb" type="button" aria-label="Volledig scherm"></button>
     <button class="go bc" id="go" type="button" aria-label="Start"><span>GO
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l10 7-10 7z"/></svg></span></button>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l10 7-10 7z"/></svg></span></button></div>
   </div>
   <nav id="tabs" aria-label="Kies een timer"></nav>
 </header>
@@ -125,6 +127,7 @@ input[type=range]{width:160px;accent-color:#232427}
     <button type="button" id="rstop">Stop</button>
     <button type="button" class="pp" id="rpause">Pauze</button>
     <button type="button" id="rskip">Volgende</button>
+    <button type="button" class="fsb" aria-label="Volledig scherm"></button>
   </div>
 </section>
 
@@ -183,7 +186,7 @@ function renderMain(){
       ${sw('count3','Laatste 3 seconden','Korte piep bij 3, 2, 1 voor elke wissel')}
       ${sw('half','Halverwege-signaal','Dubbele piep halverwege werk en AMRAP')}
       ${sw('wake','Scherm aan houden','Voorkomt dat het scherm uitgaat tijdens de workout')}
-      ${sw('full','Volledig scherm bij Go','Timer vult het hele scherm')}</ul>
+      ${sw('full','Automatisch volledig scherm','Gaat bij de eerste tik op het scherm vanzelf schermvullend. Ook handig bij scherm delen of AirPlay')}</ul>
       <p class="note">Tijdens de timer: spatie is pauze, Esc is stop, pijl rechts is volgende fase. Instellingen worden in deze browser bewaard.</p>`;
   }else{
     const v=S[S.mode];
@@ -252,13 +255,21 @@ function plan(){
   return P.filter(p=>p.d>0);
 }
 
+const standalone=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone===true;
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function fsOn(){if(standalone||isFs())return;const el=document.documentElement;try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const p=f.call(el);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
+function fsOff(){try{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFs()){const p=f.call(document);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
+function fsToggle(){isFs()?fsOff():fsOn()}
+function fsIcon(){const on=isFs();document.querySelectorAll('.fsb').forEach(b=>{b.setAttribute('aria-label',on?'Volledig scherm uit':'Volledig scherm');b.innerHTML=on?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';b.hidden=standalone})}
+document.addEventListener('fullscreenchange',fsIcon);document.addEventListener('webkitfullscreenchange',fsIcon);
+document.addEventListener('click',e=>{unlock();if(S.settings.full&&!e.target.closest('.fsb'))fsOn()},{capture:true});
 let R=null,raf=0,wl=null;
 async function wake(on){try{if(on&&S.settings.wake&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 function start(){
   unlock();const P=plan();if(!P.length)return;
   R={P,i:0,t0:performance.now(),acc:0,paused:false,last:-1,halfDone:false,mode:S.mode};
   $('run').classList.add('on');
-  if(S.settings.full){try{const p=document.documentElement.requestFullscreen?.();p&&p.catch(()=>{})}catch(e){}}
+  if(S.settings.full)fsOn();
   wake(true);enter();loop();
 }
 function enter(){const p=R.P[R.i];R.t0=performance.now();R.acc=0;R.last=-1;R.halfDone=false;
@@ -292,10 +303,10 @@ function togglePause(){if(!R)return;if(R.done){stop();start();$('rpause').textCo
   unlock();if(R.paused){R.paused=false;R.t0=performance.now();$('rpause').textContent='Pauze';$('rph').textContent=R.P[R.i].l}
   else{R.acc=elapsed();R.paused=true;$('rpause').textContent='Verder';$('rph').textContent='Pauze'}}
 function stop(){cancelAnimationFrame(raf);R=null;$('run').className='';$('rpause').textContent='Pauze';wake(false);
-  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+}
 function skip(){if(!R||R.done)return;if(R.i<R.P.length-1){R.i++;R.paused=false;$('rpause').textContent='Pauze';enter()}else{cancelAnimationFrame(raf);finish()}}
 
-$('go').onclick=start;$('rstop').onclick=stop;$('rpause').onclick=togglePause;$('rskip').onclick=skip;
+$('go').onclick=start;document.addEventListener('click',e=>{if(e.target.closest('.fsb'))fsToggle()});fsIcon();$('rstop').onclick=stop;$('rpause').onclick=togglePause;$('rskip').onclick=skip;
 document.addEventListener('keydown',e=>{
   if($('dlg').classList.contains('on')){if(e.key==='Escape')closeDlg();return}
   if(!R)return;if(e.key===' '){e.preventDefault();togglePause()}else if(e.key==='Escape')stop();else if(e.key==='ArrowRight')skip();});
