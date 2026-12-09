@@ -102,7 +102,21 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 #run.on{display:flex}
 #run.k-prep{background:#232427}#run.k-work{background:#111214}#run.k-rest{background:#3A4A5C}#run.k-done{background:#232427}
 .rtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(16px + env(safe-area-inset-top)) max(3vw,16px) 16px;gap:12px}
-.logo{display:block;height:clamp(38px,5.5vw,52px);width:auto;margin:2px auto 18px}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:900px;margin:0 auto 18px}
+.logo{display:block;height:clamp(38px,5.5vw,52px);width:auto;margin:2px auto 0}
+.now{font:600 clamp(15px,1.8vw,19px)/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#ffffffb3;font-variant-numeric:tabular-nums}
+.hbar .now{justify-self:start}
+.lbtn{justify-self:end;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12;color:#fff;font-weight:700;font-size:14px;letter-spacing:.06em}
+.lbtn .fl,.lmenu .fl{font-size:22px;line-height:1}
+.lmenu{position:fixed;z-index:6;top:calc(70px + env(safe-area-inset-top));right:max(4vw,16px);display:none;flex-direction:column;min-width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0006;overflow:hidden}
+.lmenu.on{display:flex}
+.lmenu button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border:0;background:none;text-align:left;font-size:16px;font-weight:600}
+.lmenu button+button{border-top:1px solid var(--line)}
+.lmenu button[aria-checked=true]{background:light-dark(#FFF7B3,#3A3820)}
+.lmenu button[aria-checked=true]::after{content:"✓";margin-left:auto;font-weight:800}
+.rmid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rnow{font-size:clamp(16px,2.4vh,26px);color:#ffffffb3}
+:is(#run.k-rest,#run.paused) .rnow{color:#232427bf}
 .rlogo{height:clamp(30px,5vh,56px);width:auto;opacity:.95}
 .rtop .ph{justify-self:start}.rtop .meta{justify-self:end}
 .ph{font-size:clamp(28px,6vw,64px);text-transform:uppercase;line-height:1;padding:4px 18px;transform:skewX(-12deg);background:var(--y);color:#111}
@@ -133,7 +147,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 :is(#run.k-rest,#run.paused) .rlogo{filter:brightness(0);opacity:.85}
 :is(#run.k-rest,#run.paused) .rbot button{background:#2324271f;color:var(--ch)}
 :is(#run.k-rest,#run.paused) .rbot .pp{background:var(--ch);color:var(--y)}
-@media(max-width:700px){.rtop{grid-template-columns:1fr auto;grid-template-areas:"logo logo" "ph meta";row-gap:14px}.rlogo{grid-area:logo;justify-self:center;height:34px}.rtop .ph{grid-area:ph}.rtop .meta{grid-area:meta}
+@media(max-width:700px){.rtop{grid-template-columns:1fr auto;grid-template-areas:"logo logo" "ph meta";row-gap:14px}.rmid{grid-area:logo;justify-self:center}.rlogo{height:34px}.rtop .ph{grid-area:ph}.rtop .meta{grid-area:meta}
 .rbot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding-inline:max(12px,env(safe-area-inset-left))}.rbot button{min-width:0;padding:0 6px;font-size:16px}.rbot .pp{min-width:0}.rbot .fsb{min-width:56px}}
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav{gap:6px;padding-inline:4px}nav button{font-size:clamp(10.5px,3vw,12.5px);padding:0 2px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
@@ -142,7 +156,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 </head>
 <body>
 <header>
-  <img class="logo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274">
+  <div class="hbar"><span class="now num" id="now" aria-label="Huidige tijd"></span><img class="logo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274"><button type="button" class="lbtn" id="lbtn" aria-haspopup="true"></button></div>
   <div class="top">
     <div>
       <h1 class="bc" id="title">Stopwatch</h1>
@@ -160,10 +174,12 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
   <div class="acts"><button type="button" id="dcancel">Annuleren</button><button class="ok" type="submit">Opslaan</button></div>
 </form></div>
 
+<div class="lmenu" id="lmenu" role="menu"></div>
+
 <section id="run" aria-live="polite">
   <div class="rtop">
     <span class="ph bc"><span id="rph">Klaar</span></span>
-    <img class="rlogo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274">
+    <div class="rmid"><img class="rlogo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274"><span class="now rnow num" id="rnow"></span></div>
     <div class="meta" id="rmeta"></div>
   </div>
   <div class="big bc num" id="rclock"></div>
@@ -193,6 +209,7 @@ S.mode=S.mode||'stopwatch';
 const save=()=>store.set('wt-state',S);
 
 const LANGS=[['nl','Nederlands'],['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pl','Polski']];
+const FLAG={nl:'🇳🇱',en:'🇬🇧',de:'🇩🇪',fr:'🇫🇷',es:'🇪🇸',it:'🇮🇹',pl:'🇵🇱'};
 const I18N={
 nl:{start:'Start',sw:'Stopwatch',sw_sub:'Telt op tot de time cap',am_sub:'Zoveel mogelijk rondes, telt af',tb_sub:'Intervallen met werk en rust',set:'Instellingen',set_sub:'Geldt voor alle timers',
 prep:'Voorbereiden',prep_i:'Aftellen voordat je begint',cap:'Time cap',cap_i:'Klok stopt op deze tijd (0:00 = geen limiet)',dur:'Duur',dur_i:'Totale duur van de workout',
@@ -264,7 +281,8 @@ const stepT=(v,d)=>{const st=v+(d<0?-1:0)<60?5:v+(d<0?-1:0)<300?15:v+(d<0?-1:0)<
 
 function totalTabata(t){const r=t.rounds*(t.work+t.rest);return t.prep+t.cycles*r-t.rest+Math.max(0,t.cycles-1)*t.crest}
 
-function applyStatic(){document.documentElement.lang=lang();$('tabs').setAttribute('aria-label',t('choose'));$('dcancel').textContent=t('cancel');$('dform').querySelector('.ok').textContent=t('save');
+function applyStatic(){const L=lang();$('lbtn').innerHTML=`<span class="fl">${FLAG[L]}</span>${L.toUpperCase()}`;$('lbtn').setAttribute('aria-label',t('g_lang'));
+  $('lmenu').innerHTML=LANGS.map(([c,n])=>`<button type="button" role="menuitemradio" aria-checked="${L===c}" data-setlang="${c}"><span class="fl">${FLAG[c]}</span>${n}</button>`).join('');document.documentElement.lang=lang();$('tabs').setAttribute('aria-label',t('choose'));$('dcancel').textContent=t('cancel');$('dform').querySelector('.ok').textContent=t('save');
   $('rstop').textContent=t('stop');$('rskip').textContent=t('skip');if(!R)$('rpause').textContent=t('pause');}
 function renderTabs(){
   $('tabs').innerHTML=TABS.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${mName(k)}</span></button>`).join('');
@@ -282,7 +300,7 @@ function renderMain(){
       ${sw('half',t('half'),t('half_i'),!snd)}</ul></section>
       <section class="grp"><h4>${t('g_scr')}</h4><ul class="list">${sw('wake',t('wake'),t('wake_i'))}
       ${standalone?'':sw('full',t('full'),t('full_i'))}</ul></section>
-      <section class="grp"><h4>${t('g_lang')}</h4><ul class="list">${LANGS.map(([c,n])=>`<li class="it lng" data-lang="${c}" role="button" tabindex="0" aria-pressed="${lang()===c}"><div class="tx"><b>${n}</b></div><span class="chk"></span></li>`).join('')}</ul></section>
+      <section class="grp"><h4>${t('g_lang')}</h4><ul class="list">${LANGS.map(([c,n])=>`<li class="it lng" data-lang="${c}" role="button" tabindex="0" aria-pressed="${lang()===c}"><span class="fl" style="font-size:22px">${FLAG[c]}</span><div class="tx"><b>${n}</b></div><span class="chk"></span></li>`).join('')}</ul></section>
       <p class="note">${t('note_set')}</p>`;
   }else{
     const v=S[S.mode];
@@ -428,6 +446,9 @@ document.addEventListener('keydown',e=>{
   if(!R)return;if(e.key===' '){e.preventDefault();togglePause()}else if(e.key==='Escape')stop();else if(e.key==='ArrowRight')skip();});
 document.addEventListener('visibilitychange',()=>{if(R&&!R.done&&document.visibilityState==='visible')wake(true)});
 renderTabs();renderMain();
+$('lbtn').onclick=e=>{e.stopPropagation();$('lmenu').classList.toggle('on')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-setlang]');if(b){S.settings.lang=b.dataset.setlang;save();renderTabs();renderMain()}if(!e.target.closest('#lbtn'))$('lmenu').classList.remove('on')});
+const tick=()=>{const d=new Date(),s=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('now').textContent=s;$('rnow').textContent=s};tick();setInterval(tick,1000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
