@@ -285,6 +285,14 @@ nav .gear{display:none}nav .tl{font-weight:inherit}
 /* RTL-details */
 [dir=rtl] .yr::-webkit-slider-runnable-track{background:linear-gradient(270deg,var(--y) var(--p),light-dark(#DEDED9,#3A3C42) var(--p))}
 [dir=rtl] :is(.presets,.seg,.tones,.acts,.wsel) button,[dir=rtl] .tst,[dir=rtl] .wbtn,[dir=rtl] .addb{font-style:normal}
+/* instellingen-knop naast GO */
+.setb{width:60px;height:60px;border:0;background:#33353A;color:#fff;transform:skewX(-10deg);display:flex;align-items:center;justify-content:center;flex:none}
+.setb>span{transform:skewX(10deg);display:flex}
+.setb[aria-pressed=true]{background:var(--y);color:#111;box-shadow:0 6px 0 #B8A600}
+.setb:active{transform:skewX(-10deg) translateY(2px)}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.setb{width:52px;height:52px}nav{grid-template-columns:repeat(6,minmax(0,1fr))}nav button{grid-column:span 2}nav button:nth-child(n+4){grid-column:span 3}}
+@media(max-height:500px){.setb{width:44px;height:44px}}
 /* huisstijl: alle keuze- en actieknoppen als schuine Energy-knoppen */
 .presets,.wsel,.tones{padding-inline:6px}
 .presets{gap:10px}
@@ -312,7 +320,7 @@ nav .gear{display:none}nav .tl{font-weight:inherit}
       <h1 class="bc" id="title">Stopwatch</h1>
     </div>
     <div style="display:flex;gap:10px;align-items:center">    <button class="go bc" id="go" type="button" aria-label="Start"><span>GO
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l10 7-10 7z"/></svg></span></button></div>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l10 7-10 7z"/></svg></span></button><button class="setb" id="setb" type="button" aria-label="Instellingen" aria-pressed="false"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></button></div>
   </div>
   <nav id="tabs" aria-label="Kies een timer"></nav>
 </header>
@@ -456,7 +464,7 @@ const MODES={
 const mName=k=>t(MODES[k].n);
 const EPRE=[['EMOM 10',60,10],['EMOM 12',60,12],['EMOM 20',60,20],['E2MOM 2:00 × 6',120,6],['E3MOM 3:00 × 5',180,5]];
 const PRE=[['9:00 / 2:00 × 3',540,120,3],['\u0001 20/10 × 8',20,10,8],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]];
-const TABS=['stopwatch','amrap','emom','tabata','custom','settings'];
+const TABS=['stopwatch','amrap','emom','tabata','custom'];
 
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):(m?m+':'+String(x).padStart(2,'0'):':'+String(x).padStart(2,'0'))};
@@ -474,7 +482,7 @@ function renderTabs(){
 function totBar(work,prep){const inf=!(work>0);return `<div class="totbar"><span class="tl bc">${t('tot_dur')}</span><b class="bc num">${inf?t('nolimit'):clockFmt(work)}</b>${prep>0&&!inf?`<i>${clockFmt(work+prep)} ${t('incl_prep')}</i>`:''}</div>`}
 function renderMain(){
   const m=MODES[S.mode],mn=mName(S.mode);$('title').textContent=mn;applyStatic();
-  $('go').style.visibility=S.mode==='settings'||(S.mode==='custom'&&(!isPro()||!cw().blocks.length))?'hidden':'visible';
+  $('setb').setAttribute('aria-pressed',S.mode==='settings');$('setb').setAttribute('aria-label',mName('settings'));$('go').style.display=S.mode==='settings'||(S.mode==='custom'&&(!isPro()||!cw().blocks.length))?'none':'';
   let h=`<div class="sub"><h2 class="bc">${mn}</h2><small id="sum">${t(m.s)}</small></div>`;
   if(S.mode==='settings'){
     const sw=(k,b,i,dis)=>`<li class="it${dis?' off':''}"><div class="tx"><b>${b}</b><i>${i}</i></div><button type="button" class="sw" role="switch" aria-label="${b}" aria-checked="${S.settings[k]}" data-sw="${k}"${dis?' disabled':''}></button></li>`;
@@ -524,6 +532,7 @@ function renderMain(){
   $('main').innerHTML=h;
 }
 
+$('setb').addEventListener('click',()=>{if(S.mode==='settings'){S.mode=S.prevMode||'stopwatch'}else{S.prevMode=S.mode;S.mode='settings'}save();renderTabs();renderMain();scrollTo(0,0)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.mode=b.dataset.tab;save();renderTabs();renderMain()});
 $('main').addEventListener('click',e=>{
   const lg=e.target.closest('[data-lang]');if(lg){S.settings.lang=lg.dataset.lang;save();renderTabs();renderMain();return}
