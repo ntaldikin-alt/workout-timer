@@ -64,6 +64,12 @@ h2{margin:0;font-size:32px;line-height:1;text-transform:uppercase}
 .it+.it::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
 .it .tx{flex:1}.it b{display:block;font-size:16.5px;font-weight:600}.it i{display:block;font-style:normal;color:var(--mut);font-size:13px;line-height:1.35}
 .it.off b,.it.off i{opacity:.4}
+.lng{cursor:pointer;min-height:54px}.lng .chk{width:22px;height:22px;flex:none}
+.lng[aria-pressed=true] .chk{border-radius:50%;background:var(--y);position:relative}.lng[aria-pressed=true] .chk::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.lng[aria-pressed=true] b{font-weight:700}
+#run.armed .rbot{display:flex;justify-content:center}#run.armed #rstop{order:0}#run.armed #rskip{display:none}
+#run.armed #rpause{min-width:min(60vw,360px);min-height:84px;font:800 italic 40px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--y);color:#111;border-color:var(--y);transform:skewX(-10deg);box-shadow:0 6px 0 #B8A600}
+#run.armed .big{opacity:.92}
 .sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;padding:0;border:0;border-radius:999px;background:light-dark(#DEDED9,#3A3C42);position:relative;flex:none;transition:background .2s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003,0 0 0 .5px #0001;transition:transform .22s cubic-bezier(.3,1.4,.6,1)}
 .sw[aria-checked=true]{background:var(--y)}.sw[aria-checked=true]::after{transform:translateX(20px)}
@@ -96,7 +102,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 #run.on{display:flex}
 #run.k-prep{background:#232427}#run.k-work{background:#111214}#run.k-rest{background:#3A4A5C}#run.k-done{background:#232427}
 .rtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(16px + env(safe-area-inset-top)) max(3vw,16px) 16px;gap:12px}
-.logo{display:block;height:clamp(38px,5.5vw,52px);width:auto;margin:2px 0 18px}
+.logo{display:block;height:clamp(38px,5.5vw,52px);width:auto;margin:2px auto 18px}
 .rlogo{height:clamp(30px,5vh,56px);width:auto;opacity:.95}
 .rtop .ph{justify-self:start}.rtop .meta{justify-self:end}
 .ph{font-size:clamp(28px,6vw,64px);text-transform:uppercase;line-height:1;padding:4px 18px;transform:skewX(-12deg);background:var(--y);color:#111}
@@ -117,7 +123,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 .fsb{width:52px;height:52px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rbot .fsb{min-width:60px;min-height:60px}.fsb[hidden]{display:none}
 .nxt{text-align:center;color:#B9BDC4;font-size:clamp(14px,2vw,20px);min-height:1.5em}
 @media(max-width:700px){.rtop{grid-template-columns:1fr auto;grid-template-areas:"logo logo" "ph meta";row-gap:14px}.rlogo{grid-area:logo;justify-self:center;height:34px}.rtop .ph{grid-area:ph}.rtop .meta{grid-area:meta}
-.rbot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;padding-inline:max(12px,env(safe-area-inset-left))}.rbot button{min-width:0;padding:0 6px;font-size:16px}.rbot .pp{min-width:0}.rbot .fsb{min-width:56px}}
+.rbot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding-inline:max(12px,env(safe-area-inset-left))}.rbot button{min-width:0;padding:0 6px;font-size:16px}.rbot .pp{min-width:0}.rbot .fsb{min-width:56px}}
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav{gap:6px;padding-inline:4px}nav button{font-size:clamp(10.5px,3vw,12.5px);padding:0 2px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){#run,.sw::after{transition:none}}
@@ -125,13 +131,12 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 </head>
 <body>
 <header>
+  <img class="logo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274">
   <div class="top">
     <div>
-      <img class="logo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274">
       <h1 class="bc" id="title">Stopwatch</h1>
     </div>
-    <div style="display:flex;gap:10px;align-items:center"><button class="fsb" type="button" aria-label="Volledig scherm"></button>
-    <button class="go bc" id="go" type="button" aria-label="Start"><span>GO
+    <div style="display:flex;gap:10px;align-items:center">    <button class="go bc" id="go" type="button" aria-label="Start"><span>GO
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l10 7-10 7z"/></svg></span></button></div>
   </div>
   <nav id="tabs" aria-label="Kies een timer"></nav>
@@ -157,7 +162,6 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
     <button type="button" id="rstop">Stop</button>
     <button type="button" class="pp" id="rpause">Pauze</button>
     <button type="button" id="rskip">Volgende</button>
-    <button type="button" class="fsb" aria-label="Volledig scherm"></button>
   </div>
 </section>
 
@@ -177,24 +181,70 @@ for(const k in DEF)S[k]=Object.assign({},DEF[k],S[k]);
 S.mode=S.mode||'stopwatch';
 const save=()=>store.set('wt-state',S);
 
-const MODES={
-  stopwatch:{name:'Stopwatch',sub:'Telt op tot de time cap',rows:[
-    ['prep','Voorbereiden','Aftellen voordat je begint','t'],
-    ['cap','Time cap','Klok stopt op deze tijd (0:00 = geen limiet)','t']]},
-  amrap:{name:'AMRAP',sub:'Zoveel mogelijk rondes, telt af',rows:[
-    ['prep','Voorbereiden','Aftellen voordat je begint','t'],
-    ['dur','Duur','Totale duur van de workout','t']]},
-  tabata:{name:'Tabata',sub:'Intervallen met werk en rust',rows:[
-    ['prep','Voorbereiden','Aftellen voordat je begint','t'],
-    ['work','Werk','Zo lang oefenen','t'],
-    ['rest','Rust','Zo lang rusten','t'],
-    ['rounds','Rondes','Eén ronde is werk + rust','n'],
-    ['cycles','Cycli','Eén cyclus is alle rondes','n'],
-    ['crest','Rust tussen cycli','Herstel tussen de cycli','t']]},
-  settings:{name:'Instellingen',sub:'Geldt voor alle timers'}
+const LANGS=[['nl','Nederlands'],['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pl','Polski']];
+const I18N={
+nl:{start:'Start',sw:'Stopwatch',sw_sub:'Telt op tot de time cap',am_sub:'Zoveel mogelijk rondes, telt af',tb_sub:'Intervallen met werk en rust',set:'Instellingen',set_sub:'Geldt voor alle timers',
+prep:'Voorbereiden',prep_i:'Aftellen voordat je begint',cap:'Time cap',cap_i:'Klok stopt op deze tijd (0:00 = geen limiet)',dur:'Duur',dur_i:'Totale duur van de workout',
+work:'Werk',work_i:'Zo lang oefenen',rest:'Rust',rest_i:'Zo lang rusten',rounds:'Rondes',rounds_i:'Eén ronde is werk + rust',cycles:'Cycli',cycles_i:'Eén cyclus is alle rondes',crest:'Rust tussen cycli',crest_i:'Herstel tussen de cycli',
+classic:'Klassiek',g_sound:'Geluid',beeps:'Piepjes',beeps_i:'Signalen bij aftellen en wissels',volume:'Volume',test:'Test',test_a:'Test geluid',g_sig:'Signalen',count3:'Aftellen 3-2-1',count3_i:'Korte piep in de laatste 3 seconden van elke fase',half:'Halverwege',half_i:'Dubbele piep halverwege werk en AMRAP',
+g_scr:'Scherm',wake:'Scherm aan',wake_i:'Scherm gaat niet uit tijdens de workout',full:'Automatisch volledig scherm',full_i:'Timer vult het hele scherm, ook handig bij scherm delen of AirPlay',g_lang:'Taal',note_set:'Instellingen gelden voor alle timers en worden automatisch bewaard.',
+quick:'Snelle keuzes',adjust:'aanpassen',note_main:'Tik op een getal om het met de draaischijf in te stellen. Je waarden worden onthouden.',total:'Totaal',count:'aantal',min:'min',sec:'sec',cancel:'Annuleren',save:'Opslaan',
+ready_q:'Klaar?',recover:'Herstel',next:'Hierna',round:'Ronde',cycle:'Cyclus',ready:'Klaar',done:'Klaar!',well:'Goed gedaan',again:'Opnieuw',pause:'Pauze',resume:'Verder',stop:'Stop',skip:'Volgende',fs:'Volledig scherm',fs_off:'Volledig scherm uit',choose:'Kies een timer'},
+en:{start:'Start',sw:'Stopwatch',sw_sub:'Counts up to the time cap',am_sub:'As many rounds as possible, counts down',tb_sub:'Intervals of work and rest',set:'Settings',set_sub:'Applies to all timers',
+prep:'Get ready',prep_i:'Countdown before you start',cap:'Time cap',cap_i:'Clock stops at this time (0:00 = no limit)',dur:'Duration',dur_i:'Total length of the workout',
+work:'Work',work_i:'How long to work',rest:'Rest',rest_i:'How long to rest',rounds:'Rounds',rounds_i:'One round is work + rest',cycles:'Cycles',cycles_i:'One cycle is all rounds',crest:'Rest between cycles',crest_i:'Recovery between cycles',
+classic:'Classic',g_sound:'Sound',beeps:'Beeps',beeps_i:'Signals for countdowns and changes',volume:'Volume',test:'Test',test_a:'Test sound',g_sig:'Signals',count3:'Countdown 3-2-1',count3_i:'Short beep in the last 3 seconds of each phase',half:'Halfway',half_i:'Double beep halfway through work and AMRAP',
+g_scr:'Screen',wake:'Keep screen on',wake_i:'Screen stays on during the workout',full:'Automatic full screen',full_i:'Timer fills the whole screen, also handy for screen sharing or AirPlay',g_lang:'Language',note_set:'Settings apply to all timers and are saved automatically.',
+quick:'Quick picks',adjust:'adjust',note_main:'Tap a number to set it with the wheel. Your values are remembered.',total:'Total',count:'count',min:'min',sec:'sec',cancel:'Cancel',save:'Save',
+ready_q:'Ready?',recover:'Recover',next:'Next',round:'Round',cycle:'Cycle',ready:'Ready',done:'Done!',well:'Well done',again:'Again',pause:'Pause',resume:'Resume',stop:'Stop',skip:'Next',fs:'Full screen',fs_off:'Exit full screen',choose:'Choose a timer'},
+de:{start:'Start',sw:'Stoppuhr',sw_sub:'Zählt hoch bis zum Time Cap',am_sub:'So viele Runden wie möglich, zählt herunter',tb_sub:'Intervalle mit Belastung und Pause',set:'Einstellungen',set_sub:'Gilt für alle Timer',
+prep:'Vorbereitung',prep_i:'Countdown vor dem Start',cap:'Time Cap',cap_i:'Uhr stoppt bei dieser Zeit (0:00 = kein Limit)',dur:'Dauer',dur_i:'Gesamtdauer des Workouts',
+work:'Belastung',work_i:'So lange trainieren',rest:'Pause',rest_i:'So lange pausieren',rounds:'Runden',rounds_i:'Eine Runde ist Belastung + Pause',cycles:'Zyklen',cycles_i:'Ein Zyklus sind alle Runden',crest:'Pause zwischen Zyklen',crest_i:'Erholung zwischen den Zyklen',
+classic:'Klassisch',g_sound:'Ton',beeps:'Pieptöne',beeps_i:'Signale beim Countdown und Wechsel',volume:'Lautstärke',test:'Test',test_a:'Ton testen',g_sig:'Signale',count3:'Countdown 3-2-1',count3_i:'Kurzer Piep in den letzten 3 Sekunden jeder Phase',half:'Halbzeit',half_i:'Doppelpiep zur Hälfte von Belastung und AMRAP',
+g_scr:'Bildschirm',wake:'Bildschirm an',wake_i:'Bildschirm bleibt während des Workouts an',full:'Automatisch Vollbild',full_i:'Timer füllt den ganzen Bildschirm, auch praktisch bei Bildschirmfreigabe oder AirPlay',g_lang:'Sprache',note_set:'Einstellungen gelten für alle Timer und werden automatisch gespeichert.',
+quick:'Schnellauswahl',adjust:'anpassen',note_main:'Tippe auf eine Zahl, um sie mit dem Drehrad einzustellen. Deine Werte werden gespeichert.',total:'Gesamt',count:'Anzahl',min:'Min',sec:'Sek',cancel:'Abbrechen',save:'Speichern',
+ready_q:'Bereit?',recover:'Erholung',next:'Danach',round:'Runde',cycle:'Zyklus',ready:'Bereit',done:'Fertig!',well:'Gut gemacht',again:'Nochmal',pause:'Pause',resume:'Weiter',stop:'Stopp',skip:'Weiter',fs:'Vollbild',fs_off:'Vollbild beenden',choose:'Timer wählen'},
+fr:{start:'Démarrer',sw:'Chrono',sw_sub:'Compte jusqu’au time cap',am_sub:'Un maximum de tours, compte à rebours',tb_sub:'Intervalles d’effort et de repos',set:'Réglages',set_sub:'S’applique à tous les minuteurs',
+prep:'Préparation',prep_i:'Compte à rebours avant de commencer',cap:'Time cap',cap_i:'L’horloge s’arrête à ce temps (0:00 = sans limite)',dur:'Durée',dur_i:'Durée totale de la séance',
+work:'Effort',work_i:'Durée de l’effort',rest:'Repos',rest_i:'Durée du repos',rounds:'Tours',rounds_i:'Un tour = effort + repos',cycles:'Cycles',cycles_i:'Un cycle = tous les tours',crest:'Repos entre cycles',crest_i:'Récupération entre les cycles',
+classic:'Classique',g_sound:'Son',beeps:'Bips',beeps_i:'Signaux au décompte et aux changements',volume:'Volume',test:'Test',test_a:'Tester le son',g_sig:'Signaux',count3:'Décompte 3-2-1',count3_i:'Bip court dans les 3 dernières secondes de chaque phase',half:'Mi-parcours',half_i:'Double bip à mi-effort et en AMRAP',
+g_scr:'Écran',wake:'Écran allumé',wake_i:'L’écran reste allumé pendant la séance',full:'Plein écran automatique',full_i:'Le minuteur remplit tout l’écran, pratique aussi pour le partage d’écran ou AirPlay',g_lang:'Langue',note_set:'Les réglages s’appliquent à tous les minuteurs et sont enregistrés automatiquement.',
+quick:'Choix rapides',adjust:'modifier',note_main:'Touchez un nombre pour le régler avec la molette. Vos valeurs sont mémorisées.',total:'Total',count:'nombre',min:'min',sec:'s',cancel:'Annuler',save:'Enregistrer',
+ready_q:'Prêt ?',recover:'Récup',next:'Ensuite',round:'Tour',cycle:'Cycle',ready:'Prêt',done:'Terminé !',well:'Bien joué',again:'Recommencer',pause:'Pause',resume:'Reprendre',stop:'Stop',skip:'Suivant',fs:'Plein écran',fs_off:'Quitter le plein écran',choose:'Choisir un minuteur'},
+es:{start:'Iniciar',sw:'Cronómetro',sw_sub:'Cuenta hasta el time cap',am_sub:'Tantas rondas como puedas, cuenta atrás',tb_sub:'Intervalos de trabajo y descanso',set:'Ajustes',set_sub:'Se aplica a todos los temporizadores',
+prep:'Preparación',prep_i:'Cuenta atrás antes de empezar',cap:'Time cap',cap_i:'El reloj se detiene en este tiempo (0:00 = sin límite)',dur:'Duración',dur_i:'Duración total del entrenamiento',
+work:'Trabajo',work_i:'Tiempo de trabajo',rest:'Descanso',rest_i:'Tiempo de descanso',rounds:'Rondas',rounds_i:'Una ronda es trabajo + descanso',cycles:'Ciclos',cycles_i:'Un ciclo son todas las rondas',crest:'Descanso entre ciclos',crest_i:'Recuperación entre ciclos',
+classic:'Clásico',g_sound:'Sonido',beeps:'Pitidos',beeps_i:'Señales en la cuenta atrás y los cambios',volume:'Volumen',test:'Probar',test_a:'Probar sonido',g_sig:'Señales',count3:'Cuenta atrás 3-2-1',count3_i:'Pitido corto en los últimos 3 segundos de cada fase',half:'Mitad',half_i:'Doble pitido a mitad del trabajo y del AMRAP',
+g_scr:'Pantalla',wake:'Pantalla encendida',wake_i:'La pantalla no se apaga durante el entrenamiento',full:'Pantalla completa automática',full_i:'El temporizador ocupa toda la pantalla, útil también al compartir pantalla o con AirPlay',g_lang:'Idioma',note_set:'Los ajustes se aplican a todos los temporizadores y se guardan automáticamente.',
+quick:'Opciones rápidas',adjust:'ajustar',note_main:'Toca un número para ajustarlo con la rueda. Tus valores se guardan.',total:'Total',count:'cantidad',min:'min',sec:'s',cancel:'Cancelar',save:'Guardar',
+ready_q:'¿Listo?',recover:'Recuperar',next:'Después',round:'Ronda',cycle:'Ciclo',ready:'Listo',done:'¡Hecho!',well:'Bien hecho',again:'Otra vez',pause:'Pausa',resume:'Seguir',stop:'Parar',skip:'Siguiente',fs:'Pantalla completa',fs_off:'Salir de pantalla completa',choose:'Elige un temporizador'},
+it:{start:'Avvia',sw:'Cronometro',sw_sub:'Conta fino al time cap',am_sub:'Più round possibili, conto alla rovescia',tb_sub:'Intervalli di lavoro e recupero',set:'Impostazioni',set_sub:'Vale per tutti i timer',
+prep:'Preparazione',prep_i:'Conto alla rovescia prima di iniziare',cap:'Time cap',cap_i:'L’orologio si ferma a questo tempo (0:00 = nessun limite)',dur:'Durata',dur_i:'Durata totale dell’allenamento',
+work:'Lavoro',work_i:'Quanto lavorare',rest:'Pausa',rest_i:'Quanto riposare',rounds:'Round',rounds_i:'Un round è lavoro + pausa',cycles:'Cicli',cycles_i:'Un ciclo sono tutti i round',crest:'Pausa tra i cicli',crest_i:'Recupero tra i cicli',
+classic:'Classico',g_sound:'Suono',beeps:'Bip',beeps_i:'Segnali al conto alla rovescia e ai cambi',volume:'Volume',test:'Prova',test_a:'Prova suono',g_sig:'Segnali',count3:'Conto alla rovescia 3-2-1',count3_i:'Bip breve negli ultimi 3 secondi di ogni fase',half:'Metà',half_i:'Doppio bip a metà del lavoro e dell’AMRAP',
+g_scr:'Schermo',wake:'Schermo acceso',wake_i:'Lo schermo resta acceso durante l’allenamento',full:'Schermo intero automatico',full_i:'Il timer riempie tutto lo schermo, utile anche con condivisione schermo o AirPlay',g_lang:'Lingua',note_set:'Le impostazioni valgono per tutti i timer e vengono salvate automaticamente.',
+quick:'Scelte rapide',adjust:'modifica',note_main:'Tocca un numero per impostarlo con la rotella. I tuoi valori vengono ricordati.',total:'Totale',count:'numero',min:'min',sec:'s',cancel:'Annulla',save:'Salva',
+ready_q:'Pronto?',recover:'Recupero',next:'Dopo',round:'Round',cycle:'Ciclo',ready:'Pronto',done:'Fatto!',well:'Ottimo lavoro',again:'Ancora',pause:'Pausa',resume:'Riprendi',stop:'Stop',skip:'Avanti',fs:'Schermo intero',fs_off:'Esci da schermo intero',choose:'Scegli un timer'},
+pl:{start:'Start',sw:'Stoper',sw_sub:'Liczy w górę do time capa',am_sub:'Jak najwięcej rund, odlicza w dół',tb_sub:'Interwały pracy i odpoczynku',set:'Ustawienia',set_sub:'Dotyczy wszystkich timerów',
+prep:'Przygotowanie',prep_i:'Odliczanie przed startem',cap:'Time cap',cap_i:'Zegar zatrzymuje się na tym czasie (0:00 = bez limitu)',dur:'Czas trwania',dur_i:'Całkowity czas treningu',
+work:'Praca',work_i:'Jak długo ćwiczyć',rest:'Odpoczynek',rest_i:'Jak długo odpoczywać',rounds:'Rundy',rounds_i:'Jedna runda to praca + odpoczynek',cycles:'Cykle',cycles_i:'Jeden cykl to wszystkie rundy',crest:'Przerwa między cyklami',crest_i:'Regeneracja między cyklami',
+classic:'Klasyczny',g_sound:'Dźwięk',beeps:'Sygnały',beeps_i:'Piknięcia przy odliczaniu i zmianach',volume:'Głośność',test:'Test',test_a:'Testuj dźwięk',g_sig:'Sygnały',count3:'Odliczanie 3-2-1',count3_i:'Krótkie piknięcie w ostatnich 3 sekundach każdej fazy',half:'Połowa',half_i:'Podwójne piknięcie w połowie pracy i AMRAP',
+g_scr:'Ekran',wake:'Ekran włączony',wake_i:'Ekran nie gaśnie podczas treningu',full:'Automatyczny pełny ekran',full_i:'Timer wypełnia cały ekran, przydatne też przy udostępnianiu ekranu lub AirPlay',g_lang:'Język',note_set:'Ustawienia dotyczą wszystkich timerów i zapisują się automatycznie.',
+quick:'Szybki wybór',adjust:'zmień',note_main:'Stuknij liczbę, aby ustawić ją pokrętłem. Twoje wartości są zapamiętywane.',total:'Razem',count:'liczba',min:'min',sec:'s',cancel:'Anuluj',save:'Zapisz',
+ready_q:'Gotowy?',recover:'Regeneracja',next:'Następnie',round:'Runda',cycle:'Cykl',ready:'Gotowy',done:'Koniec!',well:'Dobra robota',again:'Jeszcze raz',pause:'Pauza',resume:'Wznów',stop:'Stop',skip:'Dalej',fs:'Pełny ekran',fs_off:'Zamknij pełny ekran',choose:'Wybierz timer'}
 };
-const PRE=[['9:00 / 2:00 × 3',540,120,3],['Klassiek 20/10 × 8',20,10,8],['EMOM 1 min × 10',60,0,10],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]];
-const TABS=[['stopwatch','Stopwatch'],['amrap','AMRAP'],['tabata','Tabata'],['settings','Instellingen']];
+const LANG0=(()=>{for(const l of (navigator.languages||[navigator.language||'nl'])){const c=String(l).slice(0,2).toLowerCase();if(I18N[c])return c}return 'nl'})();
+const lang=()=>I18N[S.settings.lang]?S.settings.lang:LANG0;
+const t=k=>I18N[lang()][k]??I18N.nl[k]??k;
+const MODES={
+  stopwatch:{n:'sw',s:'sw_sub',rows:[['prep','t'],['cap','t']]},
+  amrap:{n:'AMRAP',s:'am_sub',rows:[['prep','t'],['dur','t']]},
+  tabata:{n:'Tabata',s:'tb_sub',rows:[['prep','t'],['work','t'],['rest','t'],['rounds','n'],['cycles','n'],['crest','t']]},
+  settings:{n:'set',s:'set_sub'}
+};
+const mName=k=>t(MODES[k].n);
+const PRE=[['9:00 / 2:00 × 3',540,120,3],['\u0001 20/10 × 8',20,10,8],['EMOM 1 min × 10',60,0,10],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]];
+const TABS=['stopwatch','amrap','tabata','settings'];
 
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):(m?m+':'+String(x).padStart(2,'0'):':'+String(x).padStart(2,'0'))};
@@ -203,39 +253,43 @@ const stepT=(v,d)=>{const st=v+(d<0?-1:0)<60?5:v+(d<0?-1:0)<300?15:v+(d<0?-1:0)<
 
 function totalTabata(t){const r=t.rounds*(t.work+t.rest);return t.prep+t.cycles*r-t.rest+Math.max(0,t.cycles-1)*t.crest}
 
+function applyStatic(){document.documentElement.lang=lang();$('tabs').setAttribute('aria-label',t('choose'));$('dcancel').textContent=t('cancel');$('dform').querySelector('.ok').textContent=t('save');
+  $('rstop').textContent=t('stop');$('rskip').textContent=t('skip');if(!R)$('rpause').textContent=t('pause');}
 function renderTabs(){
-  $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${l}</span></button>`).join('');
+  $('tabs').innerHTML=TABS.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${mName(k)}</span></button>`).join('');
 }
 function renderMain(){
-  const m=MODES[S.mode];$('title').textContent=m.name;
+  const m=MODES[S.mode],mn=mName(S.mode);$('title').textContent=mn;applyStatic();
   $('go').style.visibility=S.mode==='settings'?'hidden':'visible';
-  let h=`<div class="sub"><h2 class="bc">${m.name}</h2><small id="sum">${m.sub}</small></div>`;
+  let h=`<div class="sub"><h2 class="bc">${mn}</h2><small id="sum">${t(m.s)}</small></div>`;
   if(S.mode==='settings'){
     const sw=(k,b,i,dis)=>`<li class="it${dis?' off':''}"><div class="tx"><b>${b}</b><i>${i}</i></div><button type="button" class="sw" role="switch" aria-label="${b}" aria-checked="${S.settings[k]}" data-sw="${k}"${dis?' disabled':''}></button></li>`;
     const snd=S.settings.sound,spk=w=>`<svg width="${w}" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M2 6h4l5-4v14l-5-4H2z"/>${w>20?'<path d="M15 5a6 6 0 0 1 0 8M18 2a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg>`;
-    h+=`<section class="grp"><h4>Geluid</h4><ul class="list">${sw('sound','Piepjes','Signalen bij aftellen en wissels')}
-      <li class="it${snd?'':' off'}"><div class="vol">${spk(14)}<input class="yr" type="range" min="0.1" max="1" step="0.1" value="${S.settings.vol}" id="vol" aria-label="Volume" style="--p:${(S.settings.vol-.1)/.9*100}%"${snd?'':' disabled'}>${spk(24)}</div><button type="button" class="tst" id="test" aria-label="Test geluid"${snd?'':' disabled'}>Test</button></li></ul></section>
-      <section class="grp"><h4>Signalen</h4><ul class="list">${sw('count3','Aftellen 3-2-1','Korte piep in de laatste 3 seconden van elke fase',!snd)}
-      ${sw('half','Halverwege','Dubbele piep halverwege werk en AMRAP',!snd)}</ul></section>
-      <section class="grp"><h4>Scherm</h4><ul class="list">${sw('wake','Scherm aan','Scherm gaat niet uit tijdens de workout')}
-      ${sw('full','Automatisch volledig scherm','Timer vult het hele scherm, ook handig bij scherm delen of AirPlay')}</ul></section>
-      <p class="note">Instellingen gelden voor alle timers en worden automatisch bewaard.</p>`;
+    h+=`<section class="grp"><h4>${t('g_sound')}</h4><ul class="list">${sw('sound',t('beeps'),t('beeps_i'))}
+      <li class="it${snd?'':' off'}"><div class="vol">${spk(14)}<input class="yr" type="range" min="0.1" max="1" step="0.1" value="${S.settings.vol}" id="vol" aria-label="${t('volume')}" style="--p:${(S.settings.vol-.1)/.9*100}%"${snd?'':' disabled'}>${spk(24)}</div><button type="button" class="tst" id="test" aria-label="${t('test_a')}"${snd?'':' disabled'}>${t('test')}</button></li></ul></section>
+      <section class="grp"><h4>${t('g_sig')}</h4><ul class="list">${sw('count3',t('count3'),t('count3_i'),!snd)}
+      ${sw('half',t('half'),t('half_i'),!snd)}</ul></section>
+      <section class="grp"><h4>${t('g_scr')}</h4><ul class="list">${sw('wake',t('wake'),t('wake_i'))}
+      ${standalone?'':sw('full',t('full'),t('full_i'))}</ul></section>
+      <section class="grp"><h4>${t('g_lang')}</h4><ul class="list">${LANGS.map(([c,n])=>`<li class="it lng" data-lang="${c}" role="button" tabindex="0" aria-pressed="${lang()===c}"><div class="tx"><b>${n}</b></div><span class="chk"></span></li>`).join('')}</ul></section>
+      <p class="note">${t('note_set')}</p>`;
   }else{
     const v=S[S.mode];
-    if(S.mode==='tabata')h+=`<div class="presets" aria-label="Snelle keuzes">${PRE.map((p,i)=>`<button type="button" data-preset="${i}" aria-pressed="${v.work===p[1]&&v.rest===p[2]&&v.rounds===p[3]}">${p[0]}</button>`).join('')}</div>`;
-    h+=`<ul class="rows">${m.rows.map(([k,b,i,t])=>`<li class="row"><div><b>${b}</b><i>${i}</i></div><div class="ctl">
-      <button type="button" class="val bc num" data-edit="${k}" aria-label="${b} aanpassen">${t==='t'?fmt(v[k]):v[k]}</button></div></li>`).join('')}</ul>`;
-    h+=`<p class="note">Tik op een getal om het met de draaischijf in te stellen. Je waarden worden onthouden.</p>`;
+    if(S.mode==='tabata')h+=`<div class="presets" aria-label="${t('quick')}">${PRE.map((p,i)=>`<button type="button" data-preset="${i}" aria-pressed="${v.work===p[1]&&v.rest===p[2]&&v.rounds===p[3]}">${p[0].replace('\u0001',t('classic'))}</button>`).join('')}</div>`;
+    h+=`<ul class="rows">${m.rows.map(([k,ty])=>{const b=t(k);return `<li class="row"><div><b>${b}</b><i>${t(k+'_i')}</i></div><div class="ctl">
+      <button type="button" class="val bc num" data-edit="${k}" aria-label="${b} ${t('adjust')}">${ty==='t'?fmt(v[k]):v[k]}</button></div></li>`}).join('')}</ul>`;
+    h+=`<p class="note">${t('note_main')}</p>`;
   }
   $('main').innerHTML=h;
-  if(S.mode==='tabata')$('sum').textContent='Totaal '+fmt(totalTabata(S.tabata)).replace(/^:/,'0:');
-  if(S.mode==='amrap')$('sum').textContent=m.sub+' · totaal '+clockFmt(S.amrap.prep+S.amrap.dur);
+  if(S.mode==='tabata')$('sum').textContent=t('total')+' '+fmt(totalTabata(S.tabata)).replace(/^:/,'0:');
+  if(S.mode==='amrap')$('sum').textContent=t(m.s)+' · '+t('total').toLowerCase()+' '+clockFmt(S.amrap.prep+S.amrap.dur);
 }
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.mode=b.dataset.tab;save();renderTabs();renderMain()});
 $('main').addEventListener('click',e=>{
+  const lg=e.target.closest('[data-lang]');if(lg){S.settings.lang=lg.dataset.lang;save();renderTabs();renderMain();return}
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.k){const v=S[S.mode],k=t.dataset.k,d=+t.dataset.d,isN=MODES[S.mode].rows.find(r=>r[0]===k)[3]==='n';
+  if(t.dataset.k){const v=S[S.mode],k=t.dataset.k,d=+t.dataset.d,isN=MODES[S.mode].rows.find(r=>r[0]===k)[1]==='n';
     v[k]=isN?Math.max(1,Math.min(99,v[k]+d)):stepT(v[k],d);save();renderMain();}
   else if(t.dataset.edit)openDlg(t.dataset.edit);
   else if(t.dataset.preset){const p=PRE[+t.dataset.preset];Object.assign(S.tabata,{work:p[1],rest:p[2],rounds:p[3]});save();renderMain();}
@@ -253,10 +307,10 @@ function wval(id){const w=$(id),f=+w.dataset.from,t=+w.dataset.to;return Math.ma
 function wset(id,v,smooth){const w=$(id);w.scrollTo({top:(v-(+w.dataset.from))*IH,behavior:smooth?'smooth':'auto'})}
 function openDlg(k){
   editKey=k;const row=MODES[S.mode].rows.find(r=>r[0]===k),v=S[S.mode][k];
-  $('dt').textContent=row[1];
-  $('dmm').innerHTML=row[3]==='n'?wheel('dn',1,99,v,false,'aantal'):wheel('dm',0,99,Math.floor(v/60),false,'min')+'<span class="bc">:</span>'+wheel('ds',0,59,v%60,true,'sec');
+  $('dt').textContent=t(k);
+  $('dmm').innerHTML=row[1]==='n'?wheel('dn',1,99,v,false,t('count')):wheel('dm',0,99,Math.floor(v/60),false,t('min'))+'<span class="bc">:</span>'+wheel('ds',0,59,v%60,true,t('sec'));
   $('dlg').classList.add('on');
-  if(row[3]==='n')wset('dn',v);else{wset('dm',Math.floor(v/60));wset('ds',v%60)}
+  if(row[1]==='n')wset('dn',v);else{wset('dm',Math.floor(v/60));wset('ds',v%60)}
   $('dmm').querySelectorAll('.wl').forEach(w=>{
     const mark=()=>{const n=wval(w.id);w.setAttribute('aria-valuenow',n);w.querySelectorAll('.wi').forEach(it=>it.classList.toggle('sel',+it.dataset.n===n))};mark();
     w.addEventListener('scroll',mark,{passive:true});
@@ -284,15 +338,15 @@ const sTick=()=>beep(880,.15),sGo=()=>beep(1320,.6),sRest=()=>beep(660,.5),sDone
 // workout plan
 function plan(){
   const m=S.mode,v=S[m],P=[];
-  if(v.prep>0)P.push({k:'prep',l:'Klaar?',d:v.prep});
+  if(v.prep>0)P.push({k:'prep',l:t('ready_q'),d:v.prep});
   if(m==='stopwatch')P.push({k:'work',l:'Go',d:v.cap>0?v.cap:Infinity,up:true});
   else if(m==='amrap')P.push({k:'work',l:'AMRAP',d:v.dur,half:true});
   else for(let c=1;c<=v.cycles;c++){
     for(let r=1;r<=v.rounds;r++){
-      P.push({k:'work',l:'Werk',d:v.work,r,c,half:true});
-      if(v.rest>0&&!(r===v.rounds&&c===v.cycles))P.push({k:'rest',l:'Rust',d:v.rest,r,c});
+      P.push({k:'work',l:t('work'),d:v.work,r,c,half:true});
+      if(v.rest>0&&!(r===v.rounds&&c===v.cycles))P.push({k:'rest',l:t('rest'),d:v.rest,r,c});
     }
-    if(c<v.cycles&&v.crest>0)P.push({k:'rest',l:'Herstel',d:v.crest,r:v.rounds,c});
+    if(c<v.cycles&&v.crest>0)P.push({k:'rest',l:t('recover'),d:v.crest,r:v.rounds,c});
   }
   return P.filter(p=>p.d>0);
 }
@@ -302,7 +356,7 @@ const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fsOn(){if(standalone||isFs())return;const el=document.documentElement;try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const p=f.call(el);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
 function fsOff(){try{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFs()){const p=f.call(document);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
 function fsToggle(){isFs()?fsOff():fsOn()}
-function fsIcon(){const on=isFs();document.querySelectorAll('.fsb').forEach(b=>{b.setAttribute('aria-label',on?'Volledig scherm uit':'Volledig scherm');b.innerHTML=on?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';b.hidden=standalone})}
+function fsIcon(){const on=isFs();document.querySelectorAll('.fsb').forEach(b=>{b.setAttribute('aria-label',on?t('fs_off'):t('fs'));b.innerHTML=on?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';b.hidden=standalone})}
 document.addEventListener('fullscreenchange',fsIcon);document.addEventListener('webkitfullscreenchange',fsIcon);
 document.addEventListener('click',e=>{unlock();if(S.settings.full&&!e.target.closest('.fsb'))fsOn()},{capture:true});
 let R=null,raf=0,wl=null;
@@ -310,19 +364,24 @@ async function wake(on){try{if(on&&S.settings.wake&&navigator.wakeLock)wl=await 
 function start(){
   unlock();const P=plan();if(!P.length)return;
   R={P,i:0,t0:performance.now(),acc:0,paused:false,last:-1,halfDone:false,mode:S.mode};
-  $('run').classList.add('on');
+  R.armed=true;
   if(S.settings.full)fsOn();
-  wake(true);enter();loop();
+  const p=P[0],n=P[1];
+  $('run').className='on armed k-'+p.k;$('rph').textContent=p.l;
+  $('rclock').textContent=p.up?'0:00':clockFmt(p.d);$('rbar').style.width='0%';
+  $('rnext').textContent=n?t('next')+': '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
+  meta();$('rpause').textContent=t('start');
 }
+function begin(){R.armed=false;unlock();wake(true);$('rpause').textContent=t('pause');enter();loop()}
 function enter(){const p=R.P[R.i];R.t0=performance.now();R.acc=0;R.last=-1;R.halfDone=false;
   if(p.k==='work')sGo();else if(p.k==='rest')sRest();else sTick();
   $('run').className='on k-'+p.k;$('rph').textContent=p.l;
-  const n=R.P[R.i+1];$('rnext').textContent=n?'Hierna: '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
+  const n=R.P[R.i+1];$('rnext').textContent=n?t('next')+': '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
   meta();}
 function meta(){const p=R.P[R.i],v=S[R.mode];let h='';
-  if(R.mode==='tabata'&&p.r)h=`<div><b class="bc num">${p.r}/${v.rounds}</b><span>Ronde</span></div>`+(v.cycles>1?`<div><b class="bc num">${p.c}/${v.cycles}</b><span>Cyclus</span></div>`:'');
+  if(R.mode==='tabata'&&p.r)h=`<div><b class="bc num">${p.r}/${v.rounds}</b><span>${t('round')}</span></div>`+(v.cycles>1?`<div><b class="bc num">${p.c}/${v.cycles}</b><span>${t('cycle')}</span></div>`:'');
   if(R.mode==='stopwatch'&&p.k==='work'&&isFinite(p.d))h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>Time cap</span></div>`;
-  if(R.mode==='amrap'&&p.k==='work')h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>Totaal</span></div>`;
+  if(R.mode==='amrap'&&p.k==='work')h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>${t('total')}</span></div>`;
   $('rmeta').innerHTML=h;}
 function elapsed(){return R.acc+(R.paused?0:(performance.now()-R.t0)/1000)}
 function loop(){
@@ -338,15 +397,16 @@ function loop(){
   }
   raf=requestAnimationFrame(loop);
 }
-function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph').textContent='Klaar!';
-  $('rclock').textContent=p.up?clockFmt(p.d):'0:00';$('rbar').style.width='100%';$('rnext').textContent='Goed gedaan';
-  $('rpause').textContent='Opnieuw';R.done=true;wake(false);}
-function togglePause(){if(!R)return;if(R.done){stop();start();$('rpause').textContent='Pauze';return}
-  unlock();if(R.paused){R.paused=false;R.t0=performance.now();$('rpause').textContent='Pauze';$('rph').textContent=R.P[R.i].l}
-  else{R.acc=elapsed();R.paused=true;$('rpause').textContent='Verder';$('rph').textContent='Pauze'}}
-function stop(){cancelAnimationFrame(raf);R=null;$('run').className='';$('rpause').textContent='Pauze';wake(false);
+function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph').textContent=t('done');
+  $('rclock').textContent=p.up?clockFmt(p.d):'0:00';$('rbar').style.width='100%';$('rnext').textContent=t('well');
+  $('rpause').textContent=t('again');R.done=true;wake(false);}
+function togglePause(){if(!R)return;if(R.done){stop();start();begin();return}
+  if(R.armed){begin();return}
+  unlock();if(R.paused){R.paused=false;R.t0=performance.now();$('rpause').textContent=t('pause');$('rph').textContent=R.P[R.i].l}
+  else{R.acc=elapsed();R.paused=true;$('rpause').textContent=t('resume');$('rph').textContent=t('pause')}}
+function stop(){cancelAnimationFrame(raf);R=null;$('run').className='';$('rpause').textContent=t('pause');wake(false);
 }
-function skip(){if(!R||R.done)return;if(R.i<R.P.length-1){R.i++;R.paused=false;$('rpause').textContent='Pauze';enter()}else{cancelAnimationFrame(raf);finish()}}
+function skip(){if(!R||R.done||R.armed)return;if(R.i<R.P.length-1){R.i++;R.paused=false;$('rpause').textContent=t('pause');enter()}else{cancelAnimationFrame(raf);finish()}}
 
 $('go').onclick=start;document.addEventListener('click',e=>{if(e.target.closest('.fsb'))fsToggle()});fsIcon();$('rstop').onclick=stop;$('rpause').onclick=togglePause;$('rskip').onclick=skip;
 document.addEventListener('keydown',e=>{
