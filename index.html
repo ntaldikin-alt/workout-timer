@@ -122,6 +122,14 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 .rbot .pp{background:var(--y);color:#111;min-width:180px}
 .fsb{width:52px;height:52px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rbot .fsb{min-width:60px;min-height:60px}.fsb[hidden]{display:none}
 .nxt{text-align:center;color:#B9BDC4;font-size:clamp(14px,2vw,20px);min-height:1.5em}
+:is(#run.k-rest,#run.paused){background:var(--y);color:var(--ch)}
+:is(#run.k-rest,#run.paused) .big{color:var(--ch)}
+:is(#run.k-rest,#run.paused) .ph{background:var(--ch);color:var(--y)}
+:is(#run.k-rest,#run.paused) .meta span,:is(#run.k-rest,#run.paused) .nxt{color:#232427bf}
+:is(#run.k-rest,#run.paused) .bar{background:#23242726}:is(#run.k-rest,#run.paused) .bar i{background:var(--ch)}
+:is(#run.k-rest,#run.paused) .rlogo{filter:brightness(0);opacity:.85}
+:is(#run.k-rest,#run.paused) .rbot button{background:#2324271f;color:var(--ch)}
+:is(#run.k-rest,#run.paused) .rbot .pp{background:var(--ch);color:var(--y)}
 @media(max-width:700px){.rtop{grid-template-columns:1fr auto;grid-template-areas:"logo logo" "ph meta";row-gap:14px}.rlogo{grid-area:logo;justify-self:center;height:34px}.rtop .ph{grid-area:ph}.rtop .meta{grid-area:meta}
 .rbot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding-inline:max(12px,env(safe-area-inset-left))}.rbot button{min-width:0;padding:0 6px;font-size:16px}.rbot .pp{min-width:0}.rbot .fsb{min-width:56px}}
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav{gap:6px;padding-inline:4px}nav button{font-size:clamp(10.5px,3vw,12.5px);padding:0 2px}.meta span{font-size:10px}}
@@ -402,8 +410,8 @@ function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph
   $('rpause').textContent=t('again');R.done=true;wake(false);}
 function togglePause(){if(!R)return;if(R.done){stop();start();begin();return}
   if(R.armed){begin();return}
-  unlock();if(R.paused){R.paused=false;R.t0=performance.now();$('rpause').textContent=t('pause');$('rph').textContent=R.P[R.i].l}
-  else{R.acc=elapsed();R.paused=true;$('rpause').textContent=t('resume');$('rph').textContent=t('pause')}}
+  unlock();if(R.paused){R.paused=false;$('run').classList.remove('paused');R.t0=performance.now();$('rpause').textContent=t('pause');$('rph').textContent=R.P[R.i].l}
+  else{R.acc=elapsed();R.paused=true;$('run').classList.add('paused');$('rpause').textContent=t('resume');$('rph').textContent=t('pause')}}
 function stop(){cancelAnimationFrame(raf);R=null;$('run').className='';$('rpause').textContent=t('pause');wake(false);
 }
 function skip(){if(!R||R.done||R.armed)return;if(R.i<R.P.length-1){R.i++;R.paused=false;$('rpause').textContent=t('pause');enter()}else{cancelAnimationFrame(raf);finish()}}
