@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Workout timer</title>
 <meta name="claude:search" content="A gym workout timer with three modes: stopwatch with prepare countdown and time cap, AMRAP countdown, and Tabata intervals with work, rest, rounds, cycles and recovery. Set the times, press Go, and a fullscreen clock with huge digits and beeps runs the workout. Charcoal and yellow sporty look with slanted condensed type, like a race-day scoreboard or interval timer.">
 <meta name="theme-color" content="#232427">
@@ -37,7 +37,7 @@ h1{margin:0;font-size:clamp(36px,7vw,52px);line-height:.95;text-transform:upperc
 .go{border:0;background:var(--y);color:#111;min-height:60px;padding:0 30px;transform:skewX(-10deg);font-size:30px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 0 #B8A600}
 .go>span{transform:skewX(10deg);display:flex;align-items:center;gap:8px}
 .go:active{transform:skewX(-10deg) translateY(4px);box-shadow:0 2px 0 #B8A600}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:900px;margin:18px auto 0;border-top:2px solid var(--y);padding:14px 0 16px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:900px;margin:18px auto 0;border-top:2px solid var(--y);padding:14px 0 16px}
 nav button{min-height:52px;border:0;background:#33353A;color:#fff;transform:skewX(-10deg);font-weight:700;font-size:14px}
 nav button>span{display:block;transform:skewX(10deg)}
 nav button[aria-pressed=true]{background:var(--y);color:#111}
@@ -140,6 +140,9 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 .rbot button{min-height:60px;min-width:120px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font-weight:700;font-size:18px;padding:0 20px}
 .rbot .pp{background:var(--y);color:#111;min-width:180px}
 .fsb{width:52px;height:52px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rbot .fsb{min-width:60px;min-height:60px}.fsb[hidden]{display:none}
+.blab{display:none;text-align:center;font-size:clamp(30px,5.2vw,72px);line-height:1.02;text-transform:uppercase;padding:0 max(4vw,16px);overflow-wrap:anywhere;color:#fff}
+#run.hasb .blab{display:block}#run.hasb .big{font-size:min(54vw,50vh)}
+:is(#run.k-rest,#run.paused) .blab{color:var(--ch)}
 .nxt{text-align:center;color:#B9BDC4;font-size:clamp(14px,2vw,20px);min-height:1.5em}
 :is(#run.k-rest,#run.paused){background:var(--y);color:var(--ch)}
 :is(#run.k-rest,#run.paused) .big{color:var(--ch)}
@@ -154,6 +157,40 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav{gap:6px;padding-inline:4px}nav button{font-size:clamp(10.5px,3vw,12.5px);padding:0 2px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){#run,.sw::after{transition:none}}
+html,body,button{touch-action:manipulation}
+/* eigen logo */
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;color:var(--ink);font:700 15px Inter,system-ui,sans-serif;padding:10px 14px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--y);color:#111}
+.lprev{max-height:56px;max-width:240px;display:block}
+.logo.own{object-fit:contain;max-width:60vw}.rlogo.own{object-fit:contain;max-width:40vw}
+:is(#run.k-rest,#run.paused) .rlogo.own{filter:none;opacity:1}
+/* eigen timer */
+nav button .lk{display:inline-block;margin-left:6px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--y);color:#111;padding:1px 5px;vertical-align:2px}
+nav button[aria-pressed=true] .lk{background:#111;color:var(--y)}
+.pro{display:inline-block;background:var(--y);color:#111;font-size:18px;padding:2px 10px;transform:skewX(-12deg);flex:none}
+.lock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lock h3{margin:0;font-size:34px;text-transform:uppercase}.lock p{margin:0;color:var(--mut)}
+.lock .go{margin-top:8px;font-size:24px}.go:disabled,.tst:disabled{opacity:.45}
+.wname{width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:30px;text-transform:uppercase}
+.wname:focus,.bn:focus{outline:3px solid var(--y);outline-offset:1px}
+.blocks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.blk{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ch);border-radius:12px;padding:8px 8px 8px 6px}
+.blk.k-rest{border-left-color:var(--y);background:light-dark(#FFFBDA,#2B2A1E)}
+.blk.drag{box-shadow:0 12px 30px #0004;transform:scale(1.02);z-index:2;position:relative}
+.hdl{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--mut);font-size:22px;letter-spacing:-4px;padding:10px 8px;line-height:1}
+.blk .val{min-width:104px;height:48px;font-size:30px}
+.bn{min-width:0;width:100%;height:46px;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;padding:0 12px}
+.kt{height:40px;padding:0 12px;border:0;transform:skewX(-10deg);background:var(--ch);color:#fff;font:800 italic 16px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.k-rest .kt{background:var(--y);color:#111}
+.ib{width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.addrow{display:flex;gap:10px;margin:14px 0 0}
+.addb{flex:1;min-height:56px;border:0;position:relative;isolation:isolate;background:none;color:#fff;font:800 italic 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.addb::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-10deg);background:var(--ch)}
+.addb.alt{color:#111}.addb.alt::before{background:var(--y)}
+.delw{margin-top:18px;border:0;background:none;color:#C0392B;font-weight:700;padding:8px 0}
+@media(max-width:600px){.blk{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"h t k x" "h n n d"}.blk .hdl{grid-area:h}.blk .val{grid-area:t;min-width:90px}.blk .bn{grid-area:n}.blk .kt{grid-area:k}.blk [data-bx]{grid-area:x}.blk [data-bd]{grid-area:d}}
 /* run controls: Energy-stijl */
 #run .rbot{gap:14px;align-items:center}
 #run .rbot button{position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;transform:none;color:#fff;min-height:76px;min-width:170px;padding:0 28px;font:800 italic clamp(22px,2.6vw,30px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em}
@@ -200,6 +237,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
     <div class="rmid"><img class="rlogo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274"></div>
     <div class="meta" id="rmeta"></div>
   </div>
+  <div class="blab bc" id="rblk"></div>
   <div class="big bc num" id="rclock"></div>
   <div class="nxt" id="rnext"></div>
   <div class="bar"><i id="rbar"></i></div>
@@ -219,59 +257,78 @@ const DEF={
   stopwatch:{prep:10,cap:840},
   amrap:{prep:5,dur:300},
   tabata:{prep:5,work:20,rest:10,rounds:8,cycles:1,crest:60},
+  custom:{prep:10,sel:0,list:null},
   settings:{sound:true,vol:0.8,count3:true,half:false,wake:true,full:true}
 };
 const S=Object.assign({},DEF,store.get('wt-state',{}));
 for(const k in DEF)S[k]=Object.assign({},DEF[k],S[k]);
 S.mode=S.mode||'stopwatch';
+const EXAMPLE={name:'Hyrox Conditioning',blocks:[{n:'Hardlopen Hyrox Pace',d:120,k:'work'},{n:'Wissel',d:30,k:'rest'},{n:'BikeErg lvl 6 · Pace heren 2:00 / dames 2:15',d:60,k:'work'},{n:'Wissel',d:30,k:'rest'},{n:'Row Hyrox Pace',d:120,k:'work'},{n:'Wissel',d:30,k:'rest'},{n:'BikeErg lvl 6 · Pace heren 2:00 / dames 2:15',d:60,k:'work'},{n:'Wissel',d:30,k:'rest'},{n:'Hardlopen sneller dan Hyrox pace',d:420,k:'work'}]};
+if(!Array.isArray(S.custom.list)||!S.custom.list.length)S.custom.list=[JSON.parse(JSON.stringify(EXAMPLE))];
+if(!(S.custom.sel<S.custom.list.length))S.custom.sel=0;
+const NAT={has:!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.store),pro:false,price:'',dev:false,avail:false};
+const natPost=m=>{try{window.webkit.messageHandlers.store.postMessage(m)}catch(e){}};
+// WEB_PRO: op de website zijn Pro-functies (nog) vrij beschikbaar. Zet op false om ze op het web uit te zetten.
+const WEB_PRO=true;
+const isPro=()=>NAT.pro||(NAT.dev&&!!S.settings.proDev)||(!NAT.has&&!window.__nativeApp&&WEB_PRO);
+function applyLogo(){const m=isPro()?(S.settings.logo||'energy'):'energy',own=m==='own'&&localStorage.getItem('wt-logo');
+  document.querySelectorAll('.logo,.rlogo').forEach(im=>{im.style.visibility=m==='none'?'hidden':'visible';im.classList.toggle('own',!!own);
+    im.src=own||'logo-energy.png';im.alt=own?'Logo':'Fitnessclub Energy';if(own){im.removeAttribute('width');im.removeAttribute('height')}})}
+function pickLogo(){const f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{const file=f.files[0];if(!file)return;const img=new Image();img.onload=()=>{const sc=Math.min(1,800/img.width,240/img.height),c=document.createElement('canvas');
+    c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    try{localStorage.setItem('wt-logo',c.toDataURL('image/png'));S.settings.logo='own';save()}catch(e){}URL.revokeObjectURL(img.src);applyLogo();renderMain()};img.src=URL.createObjectURL(file)};f.click()}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const cw=()=>S.custom.list[S.custom.sel];
+const cTotal=w=>w.blocks.reduce((a,b)=>a+b.d,0);
 const save=()=>store.set('wt-state',S);
 
 const LANGS=[['nl','Nederlands'],['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pl','Polski']];
 const FLAG={nl:'🇳🇱',en:'🇬🇧',de:'🇩🇪',fr:'🇫🇷',es:'🇪🇸',it:'🇮🇹',pl:'🇵🇱'};
 const I18N={
-nl:{start:'Start',sw:'Stopwatch',sw_sub:'Telt op tot de time cap',am_sub:'Zoveel mogelijk rondes, telt af',tb_sub:'Intervallen met werk en rust',set:'Instellingen',set_sub:'Geldt voor alle timers',
+nl:{logo:"Logo",logo_i:"Toon het Energy-logo, je eigen logo of geen logo",logo_o:"Eigen",logo_n:"Geen",logo_pick:"Kies afbeelding",custom:"Eigen timer",cu_sub:"Bouw je eigen training, blok voor blok",block:"Blok",add_block:"+ Blok",add_rest:"+ Wissel",rest_name:"Wissel",block_ph:"Omschrijving, bv. Hardlopen",name_ph:"Naam van de training",new_w:"+ Nieuw",new_name:"Nieuwe training",del_w:"Training verwijderen",del_q:"Deze training verwijderen?",dup:"Dupliceren",del:"Verwijderen",drag:"Slepen om te verplaatsen",note_cu:"Tik op een tijd voor de draaischijf, op Werk of Rust om te wisselen, en sleep aan ⋮⋮ om een blok te verplaatsen.",pro_i:"Ontgrendel Eigen timer: bouw en bewaar je eigen trainingen.",pro_buy:"Ontgrendel Pro",pro_restore:"Aankopen herstellen",pro_on:"Pro is actief",pro_dev:"Pro testmodus",pro_dev_i:"Alleen voor testen tot de App Store-aankoop klaar is",pro_web:"Pro is beschikbaar in de Energy Timer-app voor iPhone en iPad.",pro_na:"Nog niet beschikbaar in de App Store",start:'Start',sw:'Stopwatch',sw_sub:'Telt op tot de time cap',am_sub:'Zoveel mogelijk rondes, telt af',tb_sub:'Intervallen met werk en rust',set:'Instellingen',set_sub:'Geldt voor alle timers',
 prep:'Voorbereiden',prep_i:'Aftellen voordat je begint',cap:'Time cap',cap_i:'Klok stopt op deze tijd (0:00 = geen limiet)',dur:'Duur',dur_i:'Totale duur van de workout',
 work:'Werk',work_i:'Zo lang oefenen',rest:'Rust',rest_i:'Zo lang rusten',rounds:'Rondes',rounds_i:'Eén ronde is werk + rust',cycles:'Cycli',cycles_i:'Eén cyclus is alle rondes',crest:'Rust tussen cycli',crest_i:'Herstel tussen de cycli',
 classic:'Klassiek',g_sound:'Geluid',beeps:'Piepjes',beeps_i:'Signalen bij aftellen en wissels',volume:'Volume',test:'Test',test_a:'Test geluid',g_sig:'Signalen',count3:'Aftellen 3-2-1',count3_i:'Korte piep in de laatste 3 seconden van elke fase',half:'Halverwege',half_i:'Dubbele piep halverwege werk en AMRAP',
 g_scr:'Scherm',wake:'Scherm aan',wake_i:'Scherm gaat niet uit tijdens de workout',full:'Automatisch volledig scherm',full_i:'Timer vult het hele scherm, ook handig bij scherm delen of AirPlay',g_lang:'Taal',note_set:'Instellingen gelden voor alle timers en worden automatisch bewaard.',
 quick:'Snelle keuzes',adjust:'aanpassen',note_main:'Tik op een getal om het met de draaischijf in te stellen. Je waarden worden onthouden.',total:'Totaal',count:'aantal',min:'min',sec:'sec',cancel:'Annuleren',save:'Opslaan',
 ready_q:'Klaar?',recover:'Herstel',next:'Hierna',round:'Ronde',cycle:'Cyclus',ready:'Klaar',done:'Klaar!',well:'Goed gedaan',again:'Opnieuw',pause:'Pauze',resume:'Verder',stop:'Stop',skip:'Volgende',fs:'Volledig scherm',fs_off:'Volledig scherm uit',choose:'Kies een timer'},
-en:{start:'Start',sw:'Stopwatch',sw_sub:'Counts up to the time cap',am_sub:'As many rounds as possible, counts down',tb_sub:'Intervals of work and rest',set:'Settings',set_sub:'Applies to all timers',
+en:{logo:"Logo",logo_i:"Show the Energy logo, your own logo or none",logo_o:"Own",logo_n:"None",logo_pick:"Choose image",custom:"Custom timer",cu_sub:"Build your own workout, block by block",block:"Block",add_block:"+ Block",add_rest:"+ Transition",rest_name:"Transition",block_ph:"Description, e.g. Running",name_ph:"Workout name",new_w:"+ New",new_name:"New workout",del_w:"Delete workout",del_q:"Delete this workout?",dup:"Duplicate",del:"Delete",drag:"Drag to reorder",note_cu:"Tap a time for the wheel, Work or Rest to switch, and drag ⋮⋮ to move a block.",pro_i:"Unlock Custom timer: build and save your own workouts.",pro_buy:"Unlock Pro",pro_restore:"Restore purchases",pro_on:"Pro is active",pro_dev:"Pro test mode",pro_dev_i:"For testing only until the App Store purchase is ready",pro_web:"Pro is available in the Energy Timer app for iPhone and iPad.",pro_na:"Not available in the App Store yet",start:'Start',sw:'Stopwatch',sw_sub:'Counts up to the time cap',am_sub:'As many rounds as possible, counts down',tb_sub:'Intervals of work and rest',set:'Settings',set_sub:'Applies to all timers',
 prep:'Get ready',prep_i:'Countdown before you start',cap:'Time cap',cap_i:'Clock stops at this time (0:00 = no limit)',dur:'Duration',dur_i:'Total length of the workout',
 work:'Work',work_i:'How long to work',rest:'Rest',rest_i:'How long to rest',rounds:'Rounds',rounds_i:'One round is work + rest',cycles:'Cycles',cycles_i:'One cycle is all rounds',crest:'Rest between cycles',crest_i:'Recovery between cycles',
 classic:'Classic',g_sound:'Sound',beeps:'Beeps',beeps_i:'Signals for countdowns and changes',volume:'Volume',test:'Test',test_a:'Test sound',g_sig:'Signals',count3:'Countdown 3-2-1',count3_i:'Short beep in the last 3 seconds of each phase',half:'Halfway',half_i:'Double beep halfway through work and AMRAP',
 g_scr:'Screen',wake:'Keep screen on',wake_i:'Screen stays on during the workout',full:'Automatic full screen',full_i:'Timer fills the whole screen, also handy for screen sharing or AirPlay',g_lang:'Language',note_set:'Settings apply to all timers and are saved automatically.',
 quick:'Quick picks',adjust:'adjust',note_main:'Tap a number to set it with the wheel. Your values are remembered.',total:'Total',count:'count',min:'min',sec:'sec',cancel:'Cancel',save:'Save',
 ready_q:'Ready?',recover:'Recover',next:'Next',round:'Round',cycle:'Cycle',ready:'Ready',done:'Done!',well:'Well done',again:'Again',pause:'Pause',resume:'Resume',stop:'Stop',skip:'Next',fs:'Full screen',fs_off:'Exit full screen',choose:'Choose a timer'},
-de:{start:'Start',sw:'Stoppuhr',sw_sub:'Zählt hoch bis zum Time Cap',am_sub:'So viele Runden wie möglich, zählt herunter',tb_sub:'Intervalle mit Belastung und Pause',set:'Einstellungen',set_sub:'Gilt für alle Timer',
+de:{logo:"Logo",logo_i:"Energy-Logo, eigenes Logo oder kein Logo",logo_o:"Eigenes",logo_n:"Keins",logo_pick:"Bild wählen",custom:"Eigener Timer",cu_sub:"Baue dein eigenes Training, Block für Block",block:"Block",add_block:"+ Block",add_rest:"+ Wechsel",rest_name:"Wechsel",block_ph:"Beschreibung, z.B. Laufen",name_ph:"Name des Trainings",new_w:"+ Neu",new_name:"Neues Training",del_w:"Training löschen",del_q:"Dieses Training löschen?",dup:"Duplizieren",del:"Löschen",drag:"Ziehen zum Verschieben",note_cu:"Tippe auf eine Zeit für das Drehrad, auf Belastung oder Pause zum Wechseln und ziehe an ⋮⋮, um einen Block zu verschieben.",pro_i:"Schalte Eigener Timer frei: baue und speichere eigene Trainings.",pro_buy:"Pro freischalten",pro_restore:"Käufe wiederherstellen",pro_on:"Pro ist aktiv",pro_dev:"Pro-Testmodus",pro_dev_i:"Nur zum Testen, bis der App-Store-Kauf bereit ist",pro_web:"Pro ist in der Energy Timer App für iPhone und iPad verfügbar.",pro_na:"Noch nicht im App Store verfügbar",start:'Start',sw:'Stoppuhr',sw_sub:'Zählt hoch bis zum Time Cap',am_sub:'So viele Runden wie möglich, zählt herunter',tb_sub:'Intervalle mit Belastung und Pause',set:'Einstellungen',set_sub:'Gilt für alle Timer',
 prep:'Vorbereitung',prep_i:'Countdown vor dem Start',cap:'Time Cap',cap_i:'Uhr stoppt bei dieser Zeit (0:00 = kein Limit)',dur:'Dauer',dur_i:'Gesamtdauer des Workouts',
 work:'Belastung',work_i:'So lange trainieren',rest:'Pause',rest_i:'So lange pausieren',rounds:'Runden',rounds_i:'Eine Runde ist Belastung + Pause',cycles:'Zyklen',cycles_i:'Ein Zyklus sind alle Runden',crest:'Pause zwischen Zyklen',crest_i:'Erholung zwischen den Zyklen',
 classic:'Klassisch',g_sound:'Ton',beeps:'Pieptöne',beeps_i:'Signale beim Countdown und Wechsel',volume:'Lautstärke',test:'Test',test_a:'Ton testen',g_sig:'Signale',count3:'Countdown 3-2-1',count3_i:'Kurzer Piep in den letzten 3 Sekunden jeder Phase',half:'Halbzeit',half_i:'Doppelpiep zur Hälfte von Belastung und AMRAP',
 g_scr:'Bildschirm',wake:'Bildschirm an',wake_i:'Bildschirm bleibt während des Workouts an',full:'Automatisch Vollbild',full_i:'Timer füllt den ganzen Bildschirm, auch praktisch bei Bildschirmfreigabe oder AirPlay',g_lang:'Sprache',note_set:'Einstellungen gelten für alle Timer und werden automatisch gespeichert.',
 quick:'Schnellauswahl',adjust:'anpassen',note_main:'Tippe auf eine Zahl, um sie mit dem Drehrad einzustellen. Deine Werte werden gespeichert.',total:'Gesamt',count:'Anzahl',min:'Min',sec:'Sek',cancel:'Abbrechen',save:'Speichern',
 ready_q:'Bereit?',recover:'Erholung',next:'Danach',round:'Runde',cycle:'Zyklus',ready:'Bereit',done:'Fertig!',well:'Gut gemacht',again:'Nochmal',pause:'Pause',resume:'Weiter',stop:'Stopp',skip:'Weiter',fs:'Vollbild',fs_off:'Vollbild beenden',choose:'Timer wählen'},
-fr:{start:'Démarrer',sw:'Chrono',sw_sub:'Compte jusqu’au time cap',am_sub:'Un maximum de tours, compte à rebours',tb_sub:'Intervalles d’effort et de repos',set:'Réglages',set_sub:'S’applique à tous les minuteurs',
+fr:{logo:"Logo",logo_i:"Logo Energy, votre logo ou aucun",logo_o:"Le mien",logo_n:"Aucun",logo_pick:"Choisir une image",custom:"Mon minuteur",cu_sub:"Créez votre séance, bloc par bloc",block:"Bloc",add_block:"+ Bloc",add_rest:"+ Transition",rest_name:"Transition",block_ph:"Description, ex. Course",name_ph:"Nom de la séance",new_w:"+ Nouveau",new_name:"Nouvelle séance",del_w:"Supprimer la séance",del_q:"Supprimer cette séance ?",dup:"Dupliquer",del:"Supprimer",drag:"Glisser pour déplacer",note_cu:"Touchez un temps pour la molette, Effort ou Repos pour changer, et glissez ⋮⋮ pour déplacer un bloc.",pro_i:"Débloquez Mon minuteur : créez et enregistrez vos séances.",pro_buy:"Débloquer Pro",pro_restore:"Restaurer les achats",pro_on:"Pro est actif",pro_dev:"Mode test Pro",pro_dev_i:"Pour tester jusqu’à ce que l’achat App Store soit prêt",pro_web:"Pro est disponible dans l’app Energy Timer pour iPhone et iPad.",pro_na:"Pas encore disponible sur l’App Store",start:'Démarrer',sw:'Chrono',sw_sub:'Compte jusqu’au time cap',am_sub:'Un maximum de tours, compte à rebours',tb_sub:'Intervalles d’effort et de repos',set:'Réglages',set_sub:'S’applique à tous les minuteurs',
 prep:'Préparation',prep_i:'Compte à rebours avant de commencer',cap:'Time cap',cap_i:'L’horloge s’arrête à ce temps (0:00 = sans limite)',dur:'Durée',dur_i:'Durée totale de la séance',
 work:'Effort',work_i:'Durée de l’effort',rest:'Repos',rest_i:'Durée du repos',rounds:'Tours',rounds_i:'Un tour = effort + repos',cycles:'Cycles',cycles_i:'Un cycle = tous les tours',crest:'Repos entre cycles',crest_i:'Récupération entre les cycles',
 classic:'Classique',g_sound:'Son',beeps:'Bips',beeps_i:'Signaux au décompte et aux changements',volume:'Volume',test:'Test',test_a:'Tester le son',g_sig:'Signaux',count3:'Décompte 3-2-1',count3_i:'Bip court dans les 3 dernières secondes de chaque phase',half:'Mi-parcours',half_i:'Double bip à mi-effort et en AMRAP',
 g_scr:'Écran',wake:'Écran allumé',wake_i:'L’écran reste allumé pendant la séance',full:'Plein écran automatique',full_i:'Le minuteur remplit tout l’écran, pratique aussi pour le partage d’écran ou AirPlay',g_lang:'Langue',note_set:'Les réglages s’appliquent à tous les minuteurs et sont enregistrés automatiquement.',
 quick:'Choix rapides',adjust:'modifier',note_main:'Touchez un nombre pour le régler avec la molette. Vos valeurs sont mémorisées.',total:'Total',count:'nombre',min:'min',sec:'s',cancel:'Annuler',save:'Enregistrer',
 ready_q:'Prêt ?',recover:'Récup',next:'Ensuite',round:'Tour',cycle:'Cycle',ready:'Prêt',done:'Terminé !',well:'Bien joué',again:'Recommencer',pause:'Pause',resume:'Reprendre',stop:'Stop',skip:'Suivant',fs:'Plein écran',fs_off:'Quitter le plein écran',choose:'Choisir un minuteur'},
-es:{start:'Iniciar',sw:'Cronómetro',sw_sub:'Cuenta hasta el time cap',am_sub:'Tantas rondas como puedas, cuenta atrás',tb_sub:'Intervalos de trabajo y descanso',set:'Ajustes',set_sub:'Se aplica a todos los temporizadores',
+es:{logo:"Logo",logo_i:"Logo Energy, tu propio logo o ninguno",logo_o:"Propio",logo_n:"Ninguno",logo_pick:"Elegir imagen",custom:"Mi temporizador",cu_sub:"Crea tu entrenamiento, bloque a bloque",block:"Bloque",add_block:"+ Bloque",add_rest:"+ Transición",rest_name:"Transición",block_ph:"Descripción, p. ej. Correr",name_ph:"Nombre del entrenamiento",new_w:"+ Nuevo",new_name:"Nuevo entrenamiento",del_w:"Eliminar entrenamiento",del_q:"¿Eliminar este entrenamiento?",dup:"Duplicar",del:"Eliminar",drag:"Arrastra para mover",note_cu:"Toca un tiempo para la rueda, Trabajo o Descanso para cambiar y arrastra ⋮⋮ para mover un bloque.",pro_i:"Desbloquea Mi temporizador: crea y guarda tus entrenamientos.",pro_buy:"Desbloquear Pro",pro_restore:"Restaurar compras",pro_on:"Pro está activo",pro_dev:"Modo de prueba Pro",pro_dev_i:"Solo para pruebas hasta que la compra en App Store esté lista",pro_web:"Pro está disponible en la app Energy Timer para iPhone y iPad.",pro_na:"Aún no disponible en App Store",start:'Iniciar',sw:'Cronómetro',sw_sub:'Cuenta hasta el time cap',am_sub:'Tantas rondas como puedas, cuenta atrás',tb_sub:'Intervalos de trabajo y descanso',set:'Ajustes',set_sub:'Se aplica a todos los temporizadores',
 prep:'Preparación',prep_i:'Cuenta atrás antes de empezar',cap:'Time cap',cap_i:'El reloj se detiene en este tiempo (0:00 = sin límite)',dur:'Duración',dur_i:'Duración total del entrenamiento',
 work:'Trabajo',work_i:'Tiempo de trabajo',rest:'Descanso',rest_i:'Tiempo de descanso',rounds:'Rondas',rounds_i:'Una ronda es trabajo + descanso',cycles:'Ciclos',cycles_i:'Un ciclo son todas las rondas',crest:'Descanso entre ciclos',crest_i:'Recuperación entre ciclos',
 classic:'Clásico',g_sound:'Sonido',beeps:'Pitidos',beeps_i:'Señales en la cuenta atrás y los cambios',volume:'Volumen',test:'Probar',test_a:'Probar sonido',g_sig:'Señales',count3:'Cuenta atrás 3-2-1',count3_i:'Pitido corto en los últimos 3 segundos de cada fase',half:'Mitad',half_i:'Doble pitido a mitad del trabajo y del AMRAP',
 g_scr:'Pantalla',wake:'Pantalla encendida',wake_i:'La pantalla no se apaga durante el entrenamiento',full:'Pantalla completa automática',full_i:'El temporizador ocupa toda la pantalla, útil también al compartir pantalla o con AirPlay',g_lang:'Idioma',note_set:'Los ajustes se aplican a todos los temporizadores y se guardan automáticamente.',
 quick:'Opciones rápidas',adjust:'ajustar',note_main:'Toca un número para ajustarlo con la rueda. Tus valores se guardan.',total:'Total',count:'cantidad',min:'min',sec:'s',cancel:'Cancelar',save:'Guardar',
 ready_q:'¿Listo?',recover:'Recuperar',next:'Después',round:'Ronda',cycle:'Ciclo',ready:'Listo',done:'¡Hecho!',well:'Bien hecho',again:'Otra vez',pause:'Pausa',resume:'Seguir',stop:'Parar',skip:'Siguiente',fs:'Pantalla completa',fs_off:'Salir de pantalla completa',choose:'Elige un temporizador'},
-it:{start:'Avvia',sw:'Cronometro',sw_sub:'Conta fino al time cap',am_sub:'Più round possibili, conto alla rovescia',tb_sub:'Intervalli di lavoro e recupero',set:'Impostazioni',set_sub:'Vale per tutti i timer',
+it:{logo:"Logo",logo_i:"Logo Energy, il tuo logo o nessuno",logo_o:"Mio",logo_n:"Nessuno",logo_pick:"Scegli immagine",custom:"Timer personale",cu_sub:"Crea il tuo allenamento, blocco per blocco",block:"Blocco",add_block:"+ Blocco",add_rest:"+ Cambio",rest_name:"Cambio",block_ph:"Descrizione, es. Corsa",name_ph:"Nome dell’allenamento",new_w:"+ Nuovo",new_name:"Nuovo allenamento",del_w:"Elimina allenamento",del_q:"Eliminare questo allenamento?",dup:"Duplica",del:"Elimina",drag:"Trascina per spostare",note_cu:"Tocca un tempo per la rotella, Lavoro o Pausa per cambiare e trascina ⋮⋮ per spostare un blocco.",pro_i:"Sblocca Timer personale: crea e salva i tuoi allenamenti.",pro_buy:"Sblocca Pro",pro_restore:"Ripristina acquisti",pro_on:"Pro è attivo",pro_dev:"Modalità test Pro",pro_dev_i:"Solo per test finché l’acquisto App Store non è pronto",pro_web:"Pro è disponibile nell’app Energy Timer per iPhone e iPad.",pro_na:"Non ancora disponibile su App Store",start:'Avvia',sw:'Cronometro',sw_sub:'Conta fino al time cap',am_sub:'Più round possibili, conto alla rovescia',tb_sub:'Intervalli di lavoro e recupero',set:'Impostazioni',set_sub:'Vale per tutti i timer',
 prep:'Preparazione',prep_i:'Conto alla rovescia prima di iniziare',cap:'Time cap',cap_i:'L’orologio si ferma a questo tempo (0:00 = nessun limite)',dur:'Durata',dur_i:'Durata totale dell’allenamento',
 work:'Lavoro',work_i:'Quanto lavorare',rest:'Pausa',rest_i:'Quanto riposare',rounds:'Round',rounds_i:'Un round è lavoro + pausa',cycles:'Cicli',cycles_i:'Un ciclo sono tutti i round',crest:'Pausa tra i cicli',crest_i:'Recupero tra i cicli',
 classic:'Classico',g_sound:'Suono',beeps:'Bip',beeps_i:'Segnali al conto alla rovescia e ai cambi',volume:'Volume',test:'Prova',test_a:'Prova suono',g_sig:'Segnali',count3:'Conto alla rovescia 3-2-1',count3_i:'Bip breve negli ultimi 3 secondi di ogni fase',half:'Metà',half_i:'Doppio bip a metà del lavoro e dell’AMRAP',
 g_scr:'Schermo',wake:'Schermo acceso',wake_i:'Lo schermo resta acceso durante l’allenamento',full:'Schermo intero automatico',full_i:'Il timer riempie tutto lo schermo, utile anche con condivisione schermo o AirPlay',g_lang:'Lingua',note_set:'Le impostazioni valgono per tutti i timer e vengono salvate automaticamente.',
 quick:'Scelte rapide',adjust:'modifica',note_main:'Tocca un numero per impostarlo con la rotella. I tuoi valori vengono ricordati.',total:'Totale',count:'numero',min:'min',sec:'s',cancel:'Annulla',save:'Salva',
 ready_q:'Pronto?',recover:'Recupero',next:'Dopo',round:'Round',cycle:'Ciclo',ready:'Pronto',done:'Fatto!',well:'Ottimo lavoro',again:'Ancora',pause:'Pausa',resume:'Riprendi',stop:'Stop',skip:'Avanti',fs:'Schermo intero',fs_off:'Esci da schermo intero',choose:'Scegli un timer'},
-pl:{start:'Start',sw:'Stoper',sw_sub:'Liczy w górę do time capa',am_sub:'Jak najwięcej rund, odlicza w dół',tb_sub:'Interwały pracy i odpoczynku',set:'Ustawienia',set_sub:'Dotyczy wszystkich timerów',
+pl:{logo:"Logo",logo_i:"Logo Energy, własne logo lub brak",logo_o:"Własne",logo_n:"Brak",logo_pick:"Wybierz obraz",custom:"Własny timer",cu_sub:"Zbuduj własny trening, blok po bloku",block:"Blok",add_block:"+ Blok",add_rest:"+ Zmiana",rest_name:"Zmiana",block_ph:"Opis, np. Bieg",name_ph:"Nazwa treningu",new_w:"+ Nowy",new_name:"Nowy trening",del_w:"Usuń trening",del_q:"Usunąć ten trening?",dup:"Duplikuj",del:"Usuń",drag:"Przeciągnij, aby przesunąć",note_cu:"Stuknij czas, aby użyć pokrętła, Praca lub Odpoczynek, aby zmienić, i przeciągnij ⋮⋮, aby przesunąć blok.",pro_i:"Odblokuj Własny timer: twórz i zapisuj własne treningi.",pro_buy:"Odblokuj Pro",pro_restore:"Przywróć zakupy",pro_on:"Pro jest aktywne",pro_dev:"Tryb testowy Pro",pro_dev_i:"Tylko do testów, dopóki zakup w App Store nie będzie gotowy",pro_web:"Pro jest dostępne w aplikacji Energy Timer na iPhone’a i iPada.",pro_na:"Jeszcze niedostępne w App Store",start:'Start',sw:'Stoper',sw_sub:'Liczy w górę do time capa',am_sub:'Jak najwięcej rund, odlicza w dół',tb_sub:'Interwały pracy i odpoczynku',set:'Ustawienia',set_sub:'Dotyczy wszystkich timerów',
 prep:'Przygotowanie',prep_i:'Odliczanie przed startem',cap:'Time cap',cap_i:'Zegar zatrzymuje się na tym czasie (0:00 = bez limitu)',dur:'Czas trwania',dur_i:'Całkowity czas treningu',
 work:'Praca',work_i:'Jak długo ćwiczyć',rest:'Odpoczynek',rest_i:'Jak długo odpoczywać',rounds:'Rundy',rounds_i:'Jedna runda to praca + odpoczynek',cycles:'Cykle',cycles_i:'Jeden cykl to wszystkie rundy',crest:'Przerwa między cyklami',crest_i:'Regeneracja między cyklami',
 classic:'Klasyczny',g_sound:'Dźwięk',beeps:'Sygnały',beeps_i:'Piknięcia przy odliczaniu i zmianach',volume:'Głośność',test:'Test',test_a:'Testuj dźwięk',g_sig:'Sygnały',count3:'Odliczanie 3-2-1',count3_i:'Krótkie piknięcie w ostatnich 3 sekundach każdej fazy',half:'Połowa',half_i:'Podwójne piknięcie w połowie pracy i AMRAP',
@@ -286,11 +343,12 @@ const MODES={
   stopwatch:{n:'sw',s:'sw_sub',rows:[['prep','t'],['cap','t']]},
   amrap:{n:'AMRAP',s:'am_sub',rows:[['prep','t'],['dur','t']]},
   tabata:{n:'Tabata',s:'tb_sub',rows:[['prep','t'],['work','t'],['rest','t'],['rounds','n'],['cycles','n'],['crest','t']]},
+  custom:{n:'custom',s:'cu_sub',rows:[['prep','t']]},
   settings:{n:'set',s:'set_sub'}
 };
 const mName=k=>t(MODES[k].n);
 const PRE=[['9:00 / 2:00 × 3',540,120,3],['\u0001 20/10 × 8',20,10,8],['EMOM 1 min × 10',60,0,10],['40/20 × 6',40,20,6],['45/15 × 10',45,15,10]];
-const TABS=['stopwatch','amrap','tabata','settings'];
+const TABS=['stopwatch','amrap','tabata','custom','settings'];
 
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):(m?m+':'+String(x).padStart(2,'0'):':'+String(x).padStart(2,'0'))};
@@ -303,16 +361,23 @@ function applyStatic(){const L=lang();$('lbtn').innerHTML=`<span class="fl">${FL
   $('lmenu').innerHTML=LANGS.map(([c,n])=>`<button type="button" role="menuitemradio" aria-checked="${L===c}" data-setlang="${c}"><span class="fl">${FLAG[c]}</span>${n}</button>`).join('');document.documentElement.lang=lang();$('tabs').setAttribute('aria-label',t('choose'));$('dcancel').textContent=t('cancel');$('dform').querySelector('.ok').textContent=t('save');
   $('rstop').textContent=t('stop');$('rskip').textContent=t('skip');if(!R)$('rpause').textContent=t('pause');}
 function renderTabs(){
-  $('tabs').innerHTML=TABS.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${mName(k)}</span></button>`).join('');
+  $('tabs').innerHTML=TABS.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}"><span>${mName(k)}${k==='custom'&&!isPro()?'<em class="lk">PRO</em>':''}</span></button>`).join('');
 }
 function renderMain(){
   const m=MODES[S.mode],mn=mName(S.mode);$('title').textContent=mn;applyStatic();
-  $('go').style.visibility=S.mode==='settings'?'hidden':'visible';
+  $('go').style.visibility=S.mode==='settings'||(S.mode==='custom'&&(!isPro()||!cw().blocks.length))?'hidden':'visible';
   let h=`<div class="sub"><h2 class="bc">${mn}</h2><small id="sum">${t(m.s)}</small></div>`;
   if(S.mode==='settings'){
     const sw=(k,b,i,dis)=>`<li class="it${dis?' off':''}"><div class="tx"><b>${b}</b><i>${i}</i></div><button type="button" class="sw" role="switch" aria-label="${b}" aria-checked="${S.settings[k]}" data-sw="${k}"${dis?' disabled':''}></button></li>`;
     const snd=S.settings.sound,spk=w=>`<svg width="${w}" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M2 6h4l5-4v14l-5-4H2z"/>${w>20?'<path d="M15 5a6 6 0 0 1 0 8M18 2a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg>`;
-    h+=`<section class="grp"><h4>${t('g_sound')}</h4><ul class="list">${sw('sound',t('beeps'),t('beeps_i'))}
+    h+=`<section class="grp"><h4>Pro</h4><ul class="list">${isPro()?`<li class="it"><span class="pro bc">PRO</span><div class="tx"><b>${t('pro_on')}</b><i>${t('pro_i')}</i></div></li>`:
+      `<li class="it"><span class="pro bc">PRO</span><div class="tx"><b>Energy Timer Pro</b><i>${t('pro_i')}</i></div>${NAT.has?`<button type="button" class="tst" data-buy${NAT.avail?'':' disabled'}>${NAT.avail?t('pro_buy')+(NAT.price?' · '+esc(NAT.price):''):t('pro_na')}</button>`:''}</li>`}
+      ${NAT.has&&!NAT.pro?`<li class="it"><div class="tx"><b>${t('pro_restore')}</b></div><button type="button" class="tst" data-restore>${t('pro_restore')}</button></li>`:''}
+      ${NAT.has?'':`<li class="it"><div class="tx"><i>${t('pro_web')}</i></div></li>`}
+      ${NAT.dev?sw('proDev',t('pro_dev'),t('pro_dev_i')):''}
+      ${isPro()?`<li class="it"><div class="tx"><b>${t('logo')}</b><i>${t('logo_i')}</i></div><div class="seg">${[['energy','Energy'],['own',t('logo_o')],['none',t('logo_n')]].map(([k,l])=>`<button type="button" data-logo="${k}" aria-pressed="${(S.settings.logo||'energy')===k}">${l}</button>`).join('')}</div></li>
+      ${(S.settings.logo==='own')?`<li class="it"><div class="tx">${localStorage.getItem('wt-logo')?`<img class="lprev" src="${localStorage.getItem('wt-logo')}" alt="">`:''}</div><button type="button" class="tst" data-logopick>${t('logo_pick')}</button></li>`:''}`:''}</ul></section>
+      <section class="grp"><h4>${t('g_sound')}</h4><ul class="list">${sw('sound',t('beeps'),t('beeps_i'))}
       <li class="it${snd?'':' off'}"><div class="vol">${spk(14)}<input class="yr" type="range" min="0.1" max="1" step="0.1" value="${S.settings.vol}" id="vol" aria-label="${t('volume')}" style="--p:${(S.settings.vol-.1)/.9*100}%"${snd?'':' disabled'}>${spk(24)}</div><button type="button" class="tst" id="test" aria-label="${t('test_a')}"${snd?'':' disabled'}>${t('test')}</button></li></ul></section>
       <section class="grp"><h4>${t('g_sig')}</h4><ul class="list">${sw('count3',t('count3'),t('count3_i'),!snd)}
       ${sw('half',t('half'),t('half_i'),!snd)}</ul></section>
@@ -320,6 +385,20 @@ function renderMain(){
       ${standalone?'':sw('full',t('full'),t('full_i'))}</ul></section>
       <section class="grp"><h4>${t('g_lang')}</h4><ul class="list">${LANGS.map(([c,n])=>`<li class="it lng" data-lang="${c}" role="button" tabindex="0" aria-pressed="${lang()===c}"><span class="fl" style="font-size:22px">${FLAG[c]}</span><div class="tx"><b>${n}</b></div><span class="chk"></span></li>`).join('')}</ul></section>
       <p class="note">${t('note_set')}</p>`;
+  }else if(S.mode==='custom'){
+    if(!isPro()){h+=`<div class="lock"><span class="pro bc">PRO</span><h3 class="bc">${t('custom')}</h3><p>${t('pro_i')}</p>${NAT.has?`<button type="button" class="go bc" data-buy${NAT.avail?'':' disabled'}><span>${NAT.avail?t('pro_buy')+(NAT.price?' · '+esc(NAT.price):''):t('pro_na')}</span></button>`:`<p class="note">${t('pro_web')}</p>`}</div>`}
+    else{const c=S.custom,w=cw();
+      h+=`<div class="presets">${c.list.map((x,i)=>`<button type="button" data-cw="${i}" aria-pressed="${i===c.sel}">${esc(x.name||t('new_name'))}</button>`).join('')}<button type="button" data-cnew>${t('new_w')}</button></div>
+      <input class="wname bc" id="wname" type="text" value="${esc(w.name)}" placeholder="${t('name_ph')}" aria-label="${t('name_ph')}" maxlength="60" autocomplete="off">
+      <ul class="rows"><li class="row"><div><b>${t('prep')}</b><i>${t('prep_i')}</i></div><div class="ctl"><button type="button" class="val bc num" data-edit="prep" aria-label="${t('prep')} ${t('adjust')}">${fmt(c.prep)}</button></div></li></ul>
+      <ol class="blocks" id="blocks">${w.blocks.map((b,i)=>`<li class="blk k-${b.k}" data-i="${i}"><span class="hdl" aria-label="${t('drag')}" title="${t('drag')}">⋮⋮</span>
+        <button type="button" class="val bc num" data-bt="${i}" aria-label="${t('block')} ${i+1} ${t('adjust')}">${fmt(b.d)}</button>
+        <input class="bn" type="text" data-bn="${i}" value="${esc(b.n)}" placeholder="${t('block_ph')}" aria-label="${t('block')} ${i+1}" maxlength="80" autocomplete="off">
+        <button type="button" class="kt" data-bk="${i}">${b.k==='rest'?t('rest'):t('work')}</button>
+        <button type="button" class="ib" data-bd="${i}" aria-label="${t('dup')}" title="${t('dup')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+        <button type="button" class="ib" data-bx="${i}" aria-label="${t('del')}" title="${t('del')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('')}</ol>
+      <div class="addrow"><button type="button" class="addb" data-add="work">${t('add_block')}</button><button type="button" class="addb alt" data-add="rest">${t('add_rest')}</button></div>
+      <p class="note">${t('note_cu')}</p>${c.list.length>1?`<button type="button" class="delw" data-cdel>${t('del_w')}</button>`:''}`}
   }else{
     const v=S[S.mode];
     if(S.mode==='tabata')h+=`<div class="presets" aria-label="${t('quick')}">${PRE.map((p,i)=>`<button type="button" data-preset="${i}" aria-pressed="${v.work===p[1]&&v.rest===p[2]&&v.rounds===p[3]}">${p[0].replace('\u0001',t('classic'))}</button>`).join('')}</div>`;
@@ -329,6 +408,7 @@ function renderMain(){
   }
   $('main').innerHTML=h;
   if(S.mode==='tabata')$('sum').textContent=t('total')+' '+fmt(totalTabata(S.tabata)).replace(/^:/,'0:');
+  if(S.mode==='custom'&&isPro())$('sum').textContent=t('total')+' '+clockFmt(cTotal(cw()));
   if(S.mode==='amrap')$('sum').textContent=t(m.s)+' · '+t('total').toLowerCase()+' '+clockFmt(S.amrap.prep+S.amrap.dur);
 }
 
@@ -340,10 +420,31 @@ $('main').addEventListener('click',e=>{
     v[k]=isN?Math.max(1,Math.min(99,v[k]+d)):stepT(v[k],d);save();renderMain();}
   else if(t.dataset.edit)openDlg(t.dataset.edit);
   else if(t.dataset.preset){const p=PRE[+t.dataset.preset];Object.assign(S.tabata,{work:p[1],rest:p[2],rounds:p[3]});save();renderMain();}
-  else if(t.dataset.sw){const k=t.dataset.sw;S.settings[k]=!S.settings[k];save();renderMain();}
+  else if(t.dataset.logo){S.settings.logo=t.dataset.logo;save();if(t.dataset.logo==='own'&&!localStorage.getItem('wt-logo'))pickLogo();applyLogo();renderMain();}
+  else if(t.hasAttribute('data-logopick'))pickLogo();
+  else if(t.hasAttribute('data-buy'))natPost({action:'buy'});
+  else if(t.hasAttribute('data-restore'))natPost({action:'restore'});
+  else if(t.dataset.cw!==undefined){S.custom.sel=+t.dataset.cw;save();renderMain();}
+  else if(t.hasAttribute('data-cnew')){S.custom.list.push({name:I18N[lang()].new_name,blocks:[{n:'',d:60,k:'work'}]});S.custom.sel=S.custom.list.length-1;save();renderMain();}
+  else if(t.hasAttribute('data-cdel')){if(confirm(I18N[lang()].del_q)){S.custom.list.splice(S.custom.sel,1);S.custom.sel=0;save();renderMain();}}
+  else if(t.dataset.bt!==undefined){const i=+t.dataset.bt,b=cw().blocks[i];openWheelDlg(b.n||I18N[lang()].block+' '+(i+1),b.d,false,v=>{b.d=v})}
+  else if(t.dataset.bk!==undefined){const b=cw().blocks[+t.dataset.bk];b.k=b.k==='rest'?'work':'rest';save();renderMain();}
+  else if(t.dataset.bd!==undefined){const i=+t.dataset.bd,bl=cw().blocks;bl.splice(i+1,0,Object.assign({},bl[i]));save();renderMain();}
+  else if(t.dataset.bx!==undefined){cw().blocks.splice(+t.dataset.bx,1);save();renderMain();}
+  else if(t.dataset.add){const k=t.dataset.add;cw().blocks.push(k==='rest'?{n:I18N[lang()].rest_name,d:30,k}:{n:'',d:60,k});save();renderMain();const l=$('blocks');l&&l.lastElementChild&&l.lastElementChild.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  else if(t.dataset.sw){const k=t.dataset.sw;S.settings[k]=!S.settings[k];save();if(k==="proDev"){renderTabs();applyLogo()}renderMain();}
   else if(t.id==='test'){unlock();beep(880,.15);setTimeout(()=>beep(1320,.4),300);}
 });
-$('main').addEventListener('input',e=>{if(e.target.id==='vol'){S.settings.vol=+e.target.value;e.target.style.setProperty('--p',(S.settings.vol-.1)/.9*100+'%');save()}});
+$('main').addEventListener('input',e=>{const el=e.target;if(el.id==='wname'){cw().name=el.value;save();return}if(el.dataset.bn!==undefined){cw().blocks[+el.dataset.bn].n=el.value;save();return}if(e.target.id==='vol'){S.settings.vol=+e.target.value;e.target.style.setProperty('--p',(S.settings.vol-.1)/.9*100+'%');save()}});
+
+// drag to reorder blocks
+$('main').addEventListener('pointerdown',e=>{const hd=e.target.closest('.hdl');if(!hd)return;e.preventDefault();
+  const li=hd.closest('.blk'),ul=li.parentNode,pid=e.pointerId;li.classList.add('drag');
+  const mv=ev=>{if(ev.pointerId!==pid)return;ev.preventDefault();const y=ev.clientY;let before=null;for(const c of ul.children){if(c===li)continue;const r=c.getBoundingClientRect();if(y<r.top+r.height/2){before=c;break}}
+    if(before!==li.nextSibling||!before)ul.insertBefore(li,before);};
+  const up=ev=>{if(ev.pointerId!==pid)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);li.classList.remove('drag');
+    const old=cw().blocks;cw().blocks=[...ul.children].map(c=>old[+c.dataset.i]);save();renderMain();};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);});
 
 // edit dialog
 let editKey=null;
@@ -352,9 +453,11 @@ function wheel(id,from,to,val,pad,label){let h='';for(let n=from;n<=to;n++)h+=`<
   return `<div class="wcol"><div class="wl" id="${id}" tabindex="0" role="spinbutton" aria-label="${label}" aria-valuemin="${from}" aria-valuemax="${to}" aria-valuenow="${val}" data-from="${from}" data-to="${to}">${h}</div><small>${label}</small></div>`}
 function wval(id){const w=$(id),f=+w.dataset.from,t=+w.dataset.to;return Math.max(f,Math.min(t,f+Math.round(w.scrollTop/IH)))}
 function wset(id,v,smooth){const w=$(id);w.scrollTo({top:(v-(+w.dataset.from))*IH,behavior:smooth?'smooth':'auto'})}
-function openDlg(k){
-  editKey=k;const row=MODES[S.mode].rows.find(r=>r[0]===k),v=S[S.mode][k];
-  $('dt').textContent=t(k);
+let dlgSave=null;
+function openDlg(k){const row=MODES[S.mode].rows.find(r=>r[0]===k);openWheelDlg(t(k),S[S.mode][k],row[1]==='n',v=>{S[S.mode][k]=v})}
+function openWheelDlg(title,v,isN,onSave){
+  dlgSave=onSave;const row=[0,isN?'n':'t'];
+  $('dt').textContent=title;
   $('dmm').innerHTML=row[1]==='n'?wheel('dn',1,99,v,false,t('count')):wheel('dm',0,99,Math.floor(v/60),false,t('min'))+'<span class="bc">:</span>'+wheel('ds',0,59,v%60,true,t('sec'));
   $('dlg').classList.add('on');
   if(row[1]==='n')wset('dn',v);else{wset('dm',Math.floor(v/60));wset('ds',v%60)}
@@ -369,9 +472,8 @@ function openDlg(k){
 const closeDlg=()=>$('dlg').classList.remove('on');
 $('dcancel').onclick=closeDlg;
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
-$('dform').addEventListener('submit',e=>{e.preventDefault();const v=S[S.mode];
-  if($('dn'))v[editKey]=wval('dn');
-  else v[editKey]=wval('dm')*60+wval('ds');
+$('dform').addEventListener('submit',e=>{e.preventDefault();
+  const val=$('dn')?wval('dn'):wval('dm')*60+wval('ds');if(dlgSave)dlgSave(val);
   save();closeDlg();renderMain();});
 
 // audio
@@ -388,6 +490,7 @@ function plan(){
   if(v.prep>0)P.push({k:'prep',l:t('ready_q'),d:v.prep});
   if(m==='stopwatch')P.push({k:'work',l:'Go',d:v.cap>0?v.cap:Infinity,up:true});
   else if(m==='amrap')P.push({k:'work',l:'AMRAP',d:v.dur,half:true});
+  else if(m==='custom'){const bl=cw().blocks;bl.forEach((b,i)=>P.push({k:b.k==='rest'?'rest':'work',l:b.k==='rest'?t('rest'):t('work'),bt:b.n||'',d:b.d,b:i+1,bn:bl.length}))}
   else for(let c=1;c<=v.cycles;c++){
     for(let r=1;r<=v.rounds;r++){
       P.push({k:'work',l:t('work'),d:v.work,r,c,half:true});
@@ -409,25 +512,27 @@ document.addEventListener('click',e=>{unlock();if(S.settings.full&&!e.target.clo
 let R=null,raf=0,wl=null;
 async function wake(on){try{if(on&&S.settings.wake&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 function start(){
+  if(S.mode==='custom'&&!isPro())return;
   unlock();const P=plan();if(!P.length)return;
   R={P,i:0,t0:performance.now(),acc:0,paused:false,last:-1,halfDone:false,mode:S.mode};
   R.armed=true;
   if(S.settings.full)fsOn();
   const p=P[0],n=P[1];
-  $('run').className='on armed k-'+p.k;$('rph').textContent=p.l;
+  $('run').className='on armed k-'+p.k+(p.bt?' hasb':'');$('rph').textContent=p.l;$('rblk').textContent=p.bt||'';
   setClock(p.up?'0:00':clockFmt(p.d));$('rbar').style.width='0%';
-  $('rnext').textContent=n?t('next')+': '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
+  $('rnext').textContent=n?t('next')+': '+(n.bt||n.l)+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
   meta();$('rpause').textContent=t('start');
 }
 function begin(){R.armed=false;unlock();wake(true);$('rpause').textContent=t('pause');enter();loop()}
 function enter(){const p=R.P[R.i];R.t0=performance.now();R.acc=0;R.last=-1;R.halfDone=false;
   if(p.k==='work')sGo();else if(p.k==='rest')sRest();else sTick();
-  $('run').className='on k-'+p.k;$('rph').textContent=p.l;
-  const n=R.P[R.i+1];$('rnext').textContent=n?t('next')+': '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
+  $('run').className='on k-'+p.k+(p.bt?' hasb':'');$('rph').textContent=p.l;$('rblk').textContent=p.bt||'';
+  const n=R.P[R.i+1];$('rnext').textContent=n?t('next')+': '+(n.bt||n.l)+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
   meta();}
 function meta(){const p=R.P[R.i],v=S[R.mode];let h='';
   if(R.mode==='tabata'&&p.r)h=`<div><b class="bc num">${p.r}/${v.rounds}</b><span>${t('round')}</span></div>`+(v.cycles>1?`<div><b class="bc num">${p.c}/${v.cycles}</b><span>${t('cycle')}</span></div>`:'');
   if(R.mode==='stopwatch'&&p.k==='work'&&isFinite(p.d))h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>Time cap</span></div>`;
+  if(R.mode==='custom'&&p.b)h=`<div><b class="bc num">${p.b}/${p.bn}</b><span>${t('block')}</span></div>`;
   if(R.mode==='amrap'&&p.k==='work')h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>${t('total')}</span></div>`;
   $('rmeta').innerHTML=h;}
 let lastClock='';
@@ -451,7 +556,7 @@ function loop(){
   }
   raf=requestAnimationFrame(loop);
 }
-function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph').textContent=t('done');
+function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph').textContent=t('done');$('rblk').textContent='';
   setClock(p.up?clockFmt(p.d):'0:00');$('rbar').style.width='100%';$('rnext').textContent=t('well');
   $('rpause').textContent=t('again');R.done=true;wake(false);}
 function togglePause(){if(!R)return;if(R.done){stop();start();begin();return}
@@ -467,6 +572,9 @@ document.addEventListener('keydown',e=>{
   if($('dlg').classList.contains('on')){if(e.key==='Escape')closeDlg();return}
   if(!R)return;if(e.key===' '){e.preventDefault();togglePause()}else if(e.key==='Escape')stop();else if(e.key==='ArrowRight')skip();});
 document.addEventListener('visibilitychange',()=>{if(R&&!R.done&&document.visibilityState==='visible')wake(true)});
+window.__proUpdate=o=>{Object.assign(NAT,o);if(NAT.dev&&S.settings.proDev===undefined){S.settings.proDev=true;save()}applyLogo();if(!R){renderTabs();renderMain()}};
+applyLogo();
+if(NAT.has)natPost({action:'status'});
 renderTabs();renderMain();
 $('lbtn').onclick=e=>{e.stopPropagation();$('lmenu').classList.toggle('on')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-setlang]');if(b){S.settings.lang=b.dataset.setlang;save();renderTabs();renderMain()}if(!e.target.closest('#lbtn'))$('lmenu').classList.remove('on')});
