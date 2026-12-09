@@ -280,7 +280,7 @@ function plan(){
   return P.filter(p=>p.d>0);
 }
 
-const standalone=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone===true;
+const standalone=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone===true||!!window.__nativeApp;
 const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fsOn(){if(standalone||isFs())return;const el=document.documentElement;try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const p=f.call(el);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
 function fsOff(){try{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFs()){const p=f.call(document);p&&p.catch&&p.catch(()=>{})}}catch(e){}}
