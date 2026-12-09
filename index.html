@@ -231,6 +231,23 @@ nav button[aria-pressed=true] .lk{background:#111;color:var(--y)}
 @media(max-width:700px){#run .rbot button{min-width:0;min-height:62px;padding:0 10px;font-size:20px}#run .rbot .pp{min-width:0}}
 .now{font-size:clamp(28px,3.2vw,36px)}
 .rnow{font-size:clamp(34px,4.4vh,52px)}
+/* huisstijl: alle keuze- en actieknoppen als schuine Energy-knoppen */
+.presets,.wsel,.tones{padding-inline:6px}
+.presets{gap:10px}
+.presets button,.seg button,.tst,.acts button,.lbtn{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.03em;transform:skewX(-10deg);border-radius:0}
+.presets button{min-height:48px;padding:0 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.presets button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#111;box-shadow:0 4px 0 #B8A600}
+.seg{border:0;border-radius:0;overflow:visible;gap:8px;padding-inline:6px}
+.seg button{min-height:44px;padding:0 16px;border:1px solid var(--line)!important;background:var(--bg);color:var(--ink);font-size:18px}
+.seg button[aria-pressed=true]{background:var(--y);border-color:var(--y)!important;color:#111;box-shadow:0 3px 0 #B8A600}
+.tst{height:44px;padding:0 18px;font-size:18px;gap:8px}
+.tst::before{transform:skewX(10deg)}
+.acts{gap:12px;padding-inline:6px}
+.acts button{min-height:54px;font-size:22px;color:var(--ink)}
+.acts .ok{box-shadow:0 4px 0 #B8A600}
+.lbtn{font-size:17px;height:42px;padding:0 16px 0 12px}
+.lbtn .fl{transform:skewX(10deg);display:inline-block}
+.presets button:active,.seg button:active,.tst:active,.acts button:active,.tones button:active{transform:skewX(-10deg) translateY(2px)}
 </style>
 </head>
 <body>
