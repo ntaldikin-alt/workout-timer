@@ -55,10 +55,28 @@ h2{margin:0;font-size:32px;line-height:1;text-transform:uppercase}
 .presets button[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
 .presets button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;font-size:14px;font-weight:600}
 .note{color:var(--mut);font-size:13.5px;margin:16px 2px 0}
-.sw{width:58px;height:34px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none}
-.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
-.sw[aria-checked=true]{background:var(--ch)}.sw[aria-checked=true]::after{left:28px;background:var(--y)}
-input[type=range]{width:160px;accent-color:#232427}
+/* settings: grouped list */
+.grp{margin:0 0 22px}
+.grp h4{margin:0 0 8px 4px;font:800 italic 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+.grp h4::before{content:"";width:14px;height:4px;background:var(--y);transform:skewX(-20deg)}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;position:relative}
+.it+.it::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.it .tx{flex:1}.it b{display:block;font-size:16.5px;font-weight:600}.it i{display:block;font-style:normal;color:var(--mut);font-size:13px;line-height:1.35}
+.it.off b,.it.off i{opacity:.4}
+.sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;padding:0;border:0;border-radius:999px;background:light-dark(#DEDED9,#3A3C42);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003,0 0 0 .5px #0001;transition:transform .22s cubic-bezier(.3,1.4,.6,1)}
+.sw[aria-checked=true]{background:var(--y)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.sw:disabled{opacity:.4}
+.vol{display:flex;align-items:center;gap:10px;flex:1;max-width:340px}
+.vol svg{flex:none;opacity:.55}
+input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;height:30px;background:transparent;--p:50%}
+.yr::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--y) var(--p),light-dark(#DEDED9,#3A3C42) var(--p))}
+.yr::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0003,0 0 0 .5px #0002}
+.tst{flex:none;height:34px;padding:0 14px;border-radius:999px;border:0;background:var(--ch);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.tst::before{content:"";border-left:8px solid var(--y);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ctl .val{width:auto;min-width:132px;height:54px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:38px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none}
+.ctl .val::after{content:"";width:7px;height:7px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg) translateY(-3px);flex:none}
 .dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .dlg.on{display:flex}
 .dlg form{background:var(--card);border-radius:16px;padding:22px;width:min(380px,100%);display:flex;flex-direction:column;gap:16px}
@@ -193,22 +211,21 @@ function renderMain(){
   $('go').style.visibility=S.mode==='settings'?'hidden':'visible';
   let h=`<div class="sub"><h2 class="bc">${m.name}</h2><small id="sum">${m.sub}</small></div>`;
   if(S.mode==='settings'){
-    const sw=(k,b,i)=>`<li class="row"><div><b>${b}</b><i>${i}</i></div><div class="ctl"><button type="button" class="sw" role="switch" aria-label="${b}" aria-checked="${S.settings[k]}" data-sw="${k}"></button></div></li>`;
-    h+=`<ul class="rows">${sw('sound','Geluid','Piepjes bij aftellen en wissels')}
-      <li class="row"><div><b>Volume</b><i>Test met de knop ernaast</i></div><div class="ctl"><input type="range" min="0.1" max="1" step="0.1" value="${S.settings.vol}" id="vol" aria-label="Volume"><button type="button" id="test" aria-label="Test geluid" style="font-size:16px;width:auto;padding:0 14px">Test</button></div></li>
-      ${sw('count3','Laatste 3 seconden','Korte piep bij 3, 2, 1 voor elke wissel')}
-      ${sw('half','Halverwege-signaal','Dubbele piep halverwege werk en AMRAP')}
-      ${sw('wake','Scherm aan houden','Voorkomt dat het scherm uitgaat tijdens de workout')}
-      ${sw('full','Automatisch volledig scherm','Gaat bij de eerste tik op het scherm vanzelf schermvullend. Ook handig bij scherm delen of AirPlay')}</ul>
-      <p class="note">Tijdens de timer: spatie is pauze, Esc is stop, pijl rechts is volgende fase. Instellingen worden in deze browser bewaard.</p>`;
+    const sw=(k,b,i,dis)=>`<li class="it${dis?' off':''}"><div class="tx"><b>${b}</b><i>${i}</i></div><button type="button" class="sw" role="switch" aria-label="${b}" aria-checked="${S.settings[k]}" data-sw="${k}"${dis?' disabled':''}></button></li>`;
+    const snd=S.settings.sound,spk=w=>`<svg width="${w}" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M2 6h4l5-4v14l-5-4H2z"/>${w>20?'<path d="M15 5a6 6 0 0 1 0 8M18 2a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg>`;
+    h+=`<section class="grp"><h4>Geluid</h4><ul class="list">${sw('sound','Piepjes','Signalen bij aftellen en wissels')}
+      <li class="it${snd?'':' off'}"><div class="vol">${spk(14)}<input class="yr" type="range" min="0.1" max="1" step="0.1" value="${S.settings.vol}" id="vol" aria-label="Volume" style="--p:${(S.settings.vol-.1)/.9*100}%"${snd?'':' disabled'}>${spk(24)}</div><button type="button" class="tst" id="test" aria-label="Test geluid"${snd?'':' disabled'}>Test</button></li></ul></section>
+      <section class="grp"><h4>Signalen</h4><ul class="list">${sw('count3','Aftellen 3-2-1','Korte piep in de laatste 3 seconden van elke fase',!snd)}
+      ${sw('half','Halverwege','Dubbele piep halverwege werk en AMRAP',!snd)}</ul></section>
+      <section class="grp"><h4>Scherm</h4><ul class="list">${sw('wake','Scherm aan','Scherm gaat niet uit tijdens de workout')}
+      ${sw('full','Automatisch volledig scherm','Timer vult het hele scherm, ook handig bij scherm delen of AirPlay')}</ul></section>
+      <p class="note">Instellingen gelden voor alle timers en worden automatisch bewaard.</p>`;
   }else{
     const v=S[S.mode];
     if(S.mode==='tabata')h+=`<div class="presets" aria-label="Snelle keuzes">${PRE.map((p,i)=>`<button type="button" data-preset="${i}" aria-pressed="${v.work===p[1]&&v.rest===p[2]&&v.rounds===p[3]}">${p[0]}</button>`).join('')}</div>`;
     h+=`<ul class="rows">${m.rows.map(([k,b,i,t])=>`<li class="row"><div><b>${b}</b><i>${i}</i></div><div class="ctl">
-      <button type="button" data-k="${k}" data-d="-1" aria-label="${b} minder">−</button>
-      <button type="button" class="val bc num" data-edit="${k}" aria-label="${b} aanpassen">${t==='t'?fmt(v[k]):v[k]}</button>
-      <button type="button" data-k="${k}" data-d="1" aria-label="${b} meer">+</button></div></li>`).join('')}</ul>`;
-    h+=`<p class="note">Tik op een tijd om hem met de draaiwieltjes in te stellen. Je waarden worden onthouden.</p>`;
+      <button type="button" class="val bc num" data-edit="${k}" aria-label="${b} aanpassen">${t==='t'?fmt(v[k]):v[k]}</button></div></li>`).join('')}</ul>`;
+    h+=`<p class="note">Tik op een getal om het met de draaischijf in te stellen. Je waarden worden onthouden.</p>`;
   }
   $('main').innerHTML=h;
   if(S.mode==='tabata')$('sum').textContent='Totaal '+fmt(totalTabata(S.tabata)).replace(/^:/,'0:');
@@ -225,7 +242,7 @@ $('main').addEventListener('click',e=>{
   else if(t.dataset.sw){const k=t.dataset.sw;S.settings[k]=!S.settings[k];save();renderMain();}
   else if(t.id==='test'){unlock();beep(880,.15);setTimeout(()=>beep(1320,.4),300);}
 });
-$('main').addEventListener('input',e=>{if(e.target.id==='vol'){S.settings.vol=+e.target.value;save()}});
+$('main').addEventListener('input',e=>{if(e.target.id==='vol'){S.settings.vol=+e.target.value;e.target.style.setProperty('--p',(S.settings.vol-.1)/.9*100+'%');save()}});
 
 // edit dialog
 let editKey=null;
