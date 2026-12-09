@@ -129,7 +129,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 .meta span{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9BA1AB;text-transform:uppercase}
 .big{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(34vw,62vh,48vh + 10vw);line-height:.85;letter-spacing:-.01em;padding-right:.06em;user-select:none}
 .k-prep .big{color:var(--y)}
-.big{display:flex;align-items:center;justify-content:center;padding:0 .06em 0 0;overflow:visible;white-space:nowrap}
+.big{display:flex;align-items:center;justify-content:center;padding:0 .06em 0 0;overflow:visible;white-space:nowrap;font-size:min(58vw,60vh)}
 .big .cm,.big .cs{display:inline-flex}.big .cc{padding:0 .03em .08em;text-align:center}
 .big i{display:inline-block;width:var(--dw,.62em);text-align:center;font-style:inherit}
 .big .probe{position:absolute;visibility:hidden;width:auto}
@@ -154,6 +154,22 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 @media(max-width:600px){.row{grid-template-columns:1fr}.ctl{justify-content:space-between}.go{font-size:24px;padding:0 20px;min-height:52px}nav{gap:6px;padding-inline:4px}nav button{font-size:clamp(10.5px,3vw,12.5px);padding:0 2px}.meta span{font-size:10px}}
 @media(max-height:500px){.rtop{padding-block:8px}.rbot{padding-block:8px}.rbot button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){#run,.sw::after{transition:none}}
+/* run controls: Energy-stijl */
+#run .rbot{gap:14px;align-items:center}
+#run .rbot button{position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;transform:none;color:#fff;min-height:76px;min-width:170px;padding:0 28px;font:800 italic clamp(22px,2.6vw,30px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+#run .rbot button::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-10deg);background:#ffffff10;border:2px solid #ffffff55}
+#run .rbot button:active::before{background:#ffffff26}
+#run .rbot .pp{color:#111;min-width:240px}
+#run .rbot .pp::before{background:var(--y);border-color:var(--y);box-shadow:0 6px 0 #B8A600}
+#run .rbot .pp:active{transform:translateY(4px)}#run .rbot .pp:active::before{box-shadow:0 2px 0 #B8A600}
+#run.armed #rpause{min-width:min(56vw,380px);min-height:92px;font-size:clamp(34px,4vw,46px);background:none;border:0;box-shadow:none;transform:none}
+:is(#run.k-rest,#run.paused) .rbot button{color:var(--ch);background:none}
+:is(#run.k-rest,#run.paused) .rbot button::before{background:transparent;border-color:var(--ch)}
+:is(#run.k-rest,#run.paused) .rbot .pp{color:var(--y)}
+:is(#run.k-rest,#run.paused) .rbot .pp::before{background:var(--ch);border-color:var(--ch);box-shadow:0 6px 0 #0000004d}
+@media(max-width:700px){#run .rbot button{min-width:0;min-height:62px;padding:0 10px;font-size:20px}#run .rbot .pp{min-width:0}}
+.now{font-size:clamp(28px,3.2vw,36px)}
+.rnow{font-size:clamp(34px,4.4vh,52px)}
 </style>
 </head>
 <body>
