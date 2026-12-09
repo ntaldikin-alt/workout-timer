@@ -241,7 +241,9 @@ nav button[aria-pressed=true] .lk{background:#111;color:var(--y)}
 .wlab{position:absolute;top:10px;inset-inline-start:18px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);pointer-events:none}
 .wfield .wname{display:block;width:100%;margin:0;padding:32px 52px 10px 16px;border:1px solid var(--line);border-bottom:4px solid var(--y);border-radius:12px 12px 4px 4px;background:var(--card);font-size:30px;line-height:1.1}
 [dir=rtl] .wfield .wname{padding:32px 16px 10px 52px}
-.wfield .wname::placeholder{color:#b4b4ae}
+.wfield .wname::placeholder{color:light-dark(#CDCDC7,#55585F);opacity:1}
+.wsel button.unnamed:not([aria-pressed=true]){color:light-dark(#A9A9A3,#6A6D74)}
+.wsel button.unnamed[aria-pressed=true]{color:#11111199}
 .wfield .wname:focus{outline:0;border-color:var(--ch);border-bottom-color:var(--y);box-shadow:0 0 0 3px #FFE60066}
 .wpen{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
 .wfield:focus-within .wpen{color:var(--ink)}
@@ -479,6 +481,7 @@ function applyStatic(){const L=lang();$('lbtn').innerHTML=`<span class="fl">${FL
 function renderTabs(){
   $('tabs').innerHTML=TABS.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${S.mode===k}" aria-label="${mName(k)}"><span>${k==='settings'?'<svg class="gear" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><b class="tl">'+mName(k)+'</b>':mName(k)}${k==='custom'&&!isPro()?'<em class="lk">PRO</em>':''}</span></button>`).join('');
 }
+if(Array.isArray(S.custom.list)){const dflt=new Set(Object.values(I18N).map(o=>o.new_name).filter(Boolean));S.custom.list.forEach(w=>{if(dflt.has(w.name))w.name=''})}
 function totBar(work,prep){const inf=!(work>0);return `<div class="totbar"><span class="tl bc">${t('tot_dur')}</span><b class="bc num">${inf?t('nolimit'):clockFmt(work)}</b>${prep>0&&!inf?`<i>${clockFmt(work+prep)} ${t('incl_prep')}</i>`:''}</div>`}
 function renderMain(){
   const m=MODES[S.mode],mn=mName(S.mode);$('title').textContent=mn;applyStatic();
@@ -507,7 +510,7 @@ function renderMain(){
   }else if(S.mode==='custom'){
     if(!isPro()){h+=`<div class="lock"><span class="pro bc">PRO</span><h3 class="bc">${t('custom')}</h3><p>${t('pro_i')}</p>${NAT.has?`<button type="button" class="go bc" data-buy${NAT.avail?'':' disabled'}><span>${NAT.avail?t('pro_buy')+(NAT.price?' · '+esc(NAT.price):''):t('pro_na')}</span></button>`:`<p class="note">${t('pro_web')}</p>`}</div>`}
     else{const c=S.custom,w=cw();
-      h+=`<div class="wsel">${c.list.map((x,i)=>`<button type="button" class="bc" data-cw="${i}" aria-pressed="${i===c.sel}">${esc(x.name||t('new_name'))}</button>`).join('')}<button type="button" class="wnew bc" data-cnew>${t('new_w')}</button></div>
+      h+=`<div class="wsel">${c.list.map((x,i)=>`<button type="button" class="bc${x.name?'':' unnamed'}" data-cw="${i}" aria-pressed="${i===c.sel}">${esc(x.name||t('new_name'))}</button>`).join('')}<button type="button" class="wnew bc" data-cnew>${t('new_w')}</button></div>
       <div class="wbar"><label class="wfield" for="wname"><span class="wlab bc">${t('name_ph')}</span><input class="wname bc" id="wname" type="text" value="${esc(w.name)}" placeholder="${t('name_type')}" maxlength="60" autocomplete="off" enterkeyhint="done"><svg class="wpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></label>
       ${delArm?`<span class="wsure">${t('sure')}</span><button type="button" class="wbtn wno bc" data-cdelno>${t('cancel')}</button><button type="button" class="wbtn wdel on bc" data-cdelyes>${t('del_yes')}</button>`:
       `<button type="button" class="wbtn wdel bc" data-cdel aria-label="${t('del_w')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>${t('del_w')}</span></button>`}</div>
@@ -550,7 +553,7 @@ $('main').addEventListener('click',e=>{
   else if(t.hasAttribute('data-cnew')){S.custom.list.push({name:'',blocks:[{n:'',d:60,k:'work'}]});S.custom.sel=S.custom.list.length-1;save();renderMain();const f=$('wname');if(f){f.focus();f.scrollIntoView({block:'center'})}}
   else if(t.hasAttribute('data-cdel')){delArm=true;renderMain();}
   else if(t.hasAttribute('data-cdelno')){delArm=false;renderMain();}
-  else if(t.hasAttribute('data-cdelyes')){delArm=false;S.custom.list.splice(S.custom.sel,1);if(!S.custom.list.length)S.custom.list.push({name:I18N[lang()].new_name,blocks:[{n:'',d:60,k:'work'}]});S.custom.sel=Math.max(0,Math.min(S.custom.sel,S.custom.list.length-1));save();renderMain();}
+  else if(t.hasAttribute('data-cdelyes')){delArm=false;S.custom.list.splice(S.custom.sel,1);if(!S.custom.list.length)S.custom.list.push({name:'',blocks:[{n:'',d:60,k:'work'}]});S.custom.sel=Math.max(0,Math.min(S.custom.sel,S.custom.list.length-1));save();renderMain();}
   else if(t.dataset.bt!==undefined){const i=+t.dataset.bt,b=cw().blocks[i];openWheelDlg(b.n||I18N[lang()].block+' '+(i+1),b.d,false,v=>{b.d=v})}
   else if(t.dataset.bk!==undefined){const b=cw().blocks[+t.dataset.bk];b.k=b.k==='rest'?'work':'rest';save();renderMain();}
   else if(t.dataset.bd!==undefined){const i=+t.dataset.bd,bl=cw().blocks;bl.splice(i+1,0,Object.assign({},bl[i]));save();renderMain();}
@@ -560,7 +563,7 @@ $('main').addEventListener('click',e=>{
   else if(t.id==='test'){unlock();beep(880,.15);setTimeout(()=>beep(1320,.4),300);}
   else if(t.dataset.tone){S.settings.tone=t.dataset.tone;save();unlock();beep(880,.15);setTimeout(()=>beep(880,.15),350);setTimeout(()=>beep(1320,.6),700);renderMain();}
 });
-$('main').addEventListener('input',e=>{const el=e.target;if(el.id==='wname'){cw().name=el.value;save();const ch=document.querySelector('.wsel [aria-pressed=true]');if(ch)ch.textContent=el.value||t('new_name');return}if(el.dataset.bn!==undefined){cw().blocks[+el.dataset.bn].n=el.value;save();return}if(e.target.id==='vol'){S.settings.vol=+e.target.value;e.target.style.setProperty('--p',(S.settings.vol-.1)/.9*100+'%');save()}});
+$('main').addEventListener('input',e=>{const el=e.target;if(el.id==='wname'){cw().name=el.value;save();const ch=document.querySelector('.wsel [aria-pressed=true]');if(ch){ch.textContent=el.value||t('new_name');ch.classList.toggle('unnamed',!el.value)}return}if(el.dataset.bn!==undefined){cw().blocks[+el.dataset.bn].n=el.value;save();return}if(e.target.id==='vol'){S.settings.vol=+e.target.value;e.target.style.setProperty('--p',(S.settings.vol-.1)/.9*100+'%');save()}});
 
 // drag to reorder blocks
 $('main').addEventListener('pointerdown',e=>{const hd=e.target.closest('.hdl');if(!hd)return;e.preventDefault();
