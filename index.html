@@ -114,6 +114,9 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
 .meta span{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9BA1AB;text-transform:uppercase}
 .big{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(34vw,62vh,48vh + 10vw);line-height:.85;letter-spacing:-.01em;padding-right:.06em;user-select:none}
 .k-prep .big{color:var(--y)}
+.big{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-content:stretch;padding-right:0}
+.big .cm{justify-self:end}.big .cs{justify-self:start}.big .cc{padding:0 .02em .08em;text-align:center}
+.big i{display:inline-block;width:.54em;text-align:center;font-style:inherit}
 .bar{height:14px;background:#ffffff22;margin:0 max(3vw,16px)}
 .bar i{display:block;height:100%;background:var(--y);width:0}
 .k-rest .bar i{background:#fff}
@@ -163,7 +166,7 @@ input[type=range].yr{-webkit-appearance:none;appearance:none;flex:1;width:auto;h
     <img class="rlogo" src="logo-energy.png" alt="Fitnessclub Energy" width="1200" height="274">
     <div class="meta" id="rmeta"></div>
   </div>
-  <div class="big bc num" id="rclock">0:00</div>
+  <div class="big bc num" id="rclock"></div>
   <div class="nxt" id="rnext"></div>
   <div class="bar"><i id="rbar"></i></div>
   <div class="rbot">
@@ -376,7 +379,7 @@ function start(){
   if(S.settings.full)fsOn();
   const p=P[0],n=P[1];
   $('run').className='on armed k-'+p.k;$('rph').textContent=p.l;
-  $('rclock').textContent=p.up?'0:00':clockFmt(p.d);$('rbar').style.width='0%';
+  setClock(p.up?'0:00':clockFmt(p.d));$('rbar').style.width='0%';
   $('rnext').textContent=n?t('next')+': '+n.l+(isFinite(n.d)?' '+clockFmt(n.d):''):'';
   meta();$('rpause').textContent=t('start');
 }
@@ -391,13 +394,16 @@ function meta(){const p=R.P[R.i],v=S[R.mode];let h='';
   if(R.mode==='stopwatch'&&p.k==='work'&&isFinite(p.d))h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>Time cap</span></div>`;
   if(R.mode==='amrap'&&p.k==='work')h=`<div><b class="bc num">${clockFmt(p.d)}</b><span>${t('total')}</span></div>`;
   $('rmeta').innerHTML=h;}
+let lastClock='';
+function setClock(s){if(s===lastClock)return;lastClock=s;const [m,x]=s.split(':'),d=v=>[...v].map(c=>`<i>${c}</i>`).join('');
+  $('rclock').innerHTML=`<span class="cm">${d(m)}</span><span class="cc">:</span><span class="cs">${d(x)}</span>`}
 function elapsed(){return R.acc+(R.paused?0:(performance.now()-R.t0)/1000)}
 function loop(){
   if(!R)return;const p=R.P[R.i],el=elapsed(),left=p.d-el;
   if(left<=0){if(R.i<R.P.length-1){R.i++;enter();}else{finish();return}}
   else{
     const shown=p.up?el:Math.ceil(left);
-    $('rclock').textContent=p.up?clockFmt(el):clockFmt(Math.ceil(left));
+    setClock(p.up?clockFmt(el):clockFmt(Math.ceil(left)));
     $('rbar').style.width=(isFinite(p.d)?Math.min(100,el/p.d*100):0)+'%';
     const sec=Math.ceil(left);
     if(sec!==R.last){R.last=sec;if(S.settings.count3&&isFinite(p.d)&&sec<=3&&sec>=1&&p.d>3)sTick();}
@@ -406,7 +412,7 @@ function loop(){
   raf=requestAnimationFrame(loop);
 }
 function finish(){sDone();const p=R.P[R.i];$('run').className='on k-done';$('rph').textContent=t('done');
-  $('rclock').textContent=p.up?clockFmt(p.d):'0:00';$('rbar').style.width='100%';$('rnext').textContent=t('well');
+  setClock(p.up?clockFmt(p.d):'0:00');$('rbar').style.width='100%';$('rnext').textContent=t('well');
   $('rpause').textContent=t('again');R.done=true;wake(false);}
 function togglePause(){if(!R)return;if(R.done){stop();start();begin();return}
   if(R.armed){begin();return}
